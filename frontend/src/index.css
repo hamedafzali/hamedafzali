@@ -214,6 +214,21 @@ p {
 
 /* Host for the pixel-wizards-charachters rig (see AiRobot.tsx). */
 .ai-robot {
+  position: relative;
   display: inline-flex;
+  flex: none;
   line-height: 0;
+}
+
+/* The three.js model sits over the SVG robot and fades in once it's dressed. */
+.ai-robot-3d {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ai-robot.is-3d .ai-robot-3d {
+  opacity: 1;
 }

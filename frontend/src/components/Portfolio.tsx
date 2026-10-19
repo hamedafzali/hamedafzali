@@ -80,7 +80,7 @@ const Portfolio: React.FC = () => {
                   onClick={() => setFilter(id)}
                 >
                   {id === "ai" && (
-                    <AiRobot className="filter-robot" size={24} />
+                    <AiRobot className="filter-robot" size={24} flat />
                   )}
                   {label}
                   {projects.length > 0 && (
