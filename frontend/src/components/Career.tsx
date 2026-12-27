@@ -2,11 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./Career.css";
 import { usePortfolioData } from "../context/PortfolioData";
 import { useMedia } from "./AiRobot";
-import type { CareerTree } from "./careerTree";
+import type { CareerGraph } from "./careerGraph";
 
-// The career path, oldest job first, so the tree beside it grows upwards while
-// you scroll towards today. The text is complete without the tree: it is left
-// out with reduced motion, without WebGL, or if the 3D code cannot load.
+// The career path, oldest job first. The 3D network beside it flies from job to
+// job while you scroll. The text is complete without it: it is left out with reduced motion, without WebGL, or if the 3D code cannot load.
 const Career: React.FC = () => {
   const { profile } = usePortfolioData();
   const steps = useMemo(() => [...(profile?.timeline || [])].reverse(), [profile]);
@@ -15,13 +14,13 @@ const Career: React.FC = () => {
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const labels = useRef<HTMLElement[][]>([]);
+  const labels = useRef<HTMLDivElement>(null);
   const show3d = !calm && !failed && steps.length > 0;
 
   useEffect(() => {
     const box = root.current;
     if (!show3d || !box || !("IntersectionObserver" in window)) return;
-    let tree: CareerTree | undefined;
+    let graph: CareerGraph | undefined;
     let gone = false;
     let near = false;
     let queued = 0;
@@ -42,23 +41,23 @@ const Career: React.FC = () => {
       const last = mids.length - 1;
       if (line >= mids[last]) p = last + (line - mids[last]) / gap;
       p = Math.min(last + 0.7, Math.max(-1, p));
-      tree?.setProgress(p);
+      graph?.setProgress(p);
       setActive(Math.min(last, Math.max(0, Math.round(p))));
     };
     const onScroll = () => {
       if (near && !queued) queued = requestAnimationFrame(measure);
     };
     const onResize = () => {
-      tree?.resize();
+      graph?.resize();
       onScroll();
     };
-    const onTheme = () => tree?.recolor();
+    const onTheme = () => graph?.recolor();
 
     // Load the 3D code only when the reader gets close to it.
     const observer = new IntersectionObserver(
       ([entry]) => {
         near = entry.isIntersecting;
-        tree?.setActive(near);
+        graph?.setActive(near);
         if (!near) return;
         observerStart();
         onScroll();
@@ -69,15 +68,15 @@ const Career: React.FC = () => {
     const observerStart = () => {
       if (started) return;
       started = true;
-      import("./careerTree")
-        .then(({ createCareerTree }) => {
-          if (gone || !canvas.current) return;
-          tree = createCareerTree(
+      import("./careerGraph")
+        .then(({ createCareerGraph }) => {
+          if (gone || !canvas.current || !labels.current) return;
+          graph = createCareerGraph(
             canvas.current,
             labels.current,
-            steps.map((s) => ({ systems: s.systems || [] })),
+            steps.map((s) => ({ label: s.short || s.org, systems: s.systems || [] })),
           );
-          tree.setActive(near);
+          graph.setActive(near);
           measure();
         })
         .catch(() => !gone && setFailed(true));
@@ -93,7 +92,7 @@ const Career: React.FC = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("themechange", onTheme);
-      tree?.dispose();
+      graph?.dispose();
     };
   }, [show3d, steps]);
 
@@ -104,31 +103,24 @@ const Career: React.FC = () => {
       <div className="container">
         <header className="section-head">
           <h2 className="section-title" id="career-title">
-            20+ years, one branch at a time
+            20+ years, connected
           </h2>
           <p className="section-subtitle">
-            Every job added new systems. Scroll from my first one to today.
+            My jobs, the systems I built there, and the technologies that link them. Scroll from the first one to today.
           </p>
         </header>
 
-        <div ref={root} className={`career-body ${show3d ? "with-tree" : ""}`}>
+        <div ref={root} className={`career-body ${show3d ? "with-graph" : ""}`}>
           {show3d && (
             <div className="career-stage" aria-hidden="true">
               <div className="career-view">
                 <canvas ref={canvas} />
-                {steps.map((step, k) =>
-                  (step.systems || []).map((name, j) => (
-                    <span
-                      key={`${step.period}-${name}`}
-                      className="career-label"
-                      ref={(el) => {
-                        if (el) (labels.current[k] ??= [])[j] = el;
-                      }}
-                    >
-                      {name}
-                    </span>
-                  )),
-                )}
+                <div ref={labels} />
+                <ul className="career-legend">
+                  <li className="job">Jobs</li>
+                  <li className="system">Systems</li>
+                  <li className="tech">Technologies</li>
+                </ul>
               </div>
             </div>
           )}
@@ -143,8 +135,11 @@ const Career: React.FC = () => {
                   {step.text && <p className="career-text">{step.text}</p>}
                   {!!step.systems?.length && (
                     <ul className="career-systems" aria-label="Systems">
-                      {step.systems.map((name) => (
-                        <li key={name}>{name}</li>
+                      {step.systems.map(({ name, tech }) => (
+                        <li key={name}>
+                          {name}
+                          <span className="sr-only">: {tech.join(", ")}</span>
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -152,7 +147,7 @@ const Career: React.FC = () => {
               </li>
             ))}
           </ol>
-          {show3d && <p className="career-tail">And still growing.</p>}
+          {show3d && <p className="career-tail">Now explore it: drag the network, or pick a node to see what it connects.</p>}
         </div>
       </div>
     </section>

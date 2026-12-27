@@ -72,7 +72,11 @@
   --crate-border: #a07a32;
   --crate-bg: #3a2d14;
   --idle: #5b6678;
-  --tree-quiet: #56657d;
+  --graph-back: #0f1623;
+  --graph-line: #8ea3c7;
+  --graph-job: #f0c05a;
+  --graph-system: #48c6b6;
+  --graph-tech: #7aa2ff;
   --light-off: #2b3548;
   --belt-a: #2b3548;
   --belt-b: #1a2232;
@@ -96,7 +100,11 @@
 }
 
 [data-theme="light"] {
-  --tree-quiet: #a9a496;
+  --graph-back: #f7f5f0;
+  --graph-line: #5f6f80;
+  --graph-job: #c2701c;
+  --graph-system: #0b8076;
+  --graph-tech: #3f63c8;
   color-scheme: light;
   --bg: #f7f5f0;
   --bg-alt: #efece4;

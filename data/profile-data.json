@@ -86,12 +86,51 @@
         "org": "GMG GmbH & Co. KG, Tübingen",
         "text": "I design and build features for ColorProof, from printer communication to tools that make life easier for other developers. I also review code, help coordinate feature work, and support junior developers.",
         "systems": [
-          "Printer integration",
-          "Local CI build tool",
-          "MCP server",
-          "Large PDF processing",
-          "License compliance"
-        ]
+          {
+            "name": "Printer integration",
+            "tech": [
+              "C#",
+              ".NET",
+              "Named Pipes",
+              "TCP"
+            ]
+          },
+          {
+            "name": "Local CI build tool",
+            "tech": [
+              "Docker",
+              "Azure DevOps"
+            ]
+          },
+          {
+            "name": "MCP server",
+            "tech": [
+              "Python",
+              "RAG"
+            ]
+          },
+          {
+            "name": "Large PDF processing",
+            "tech": [
+              "C#",
+              ".NET"
+            ]
+          },
+          {
+            "name": "License compliance",
+            "tech": [
+              "Azure DevOps"
+            ]
+          },
+          {
+            "name": "Cloud features",
+            "tech": [
+              "AWS",
+              "TypeScript"
+            ]
+          }
+        ],
+        "short": "GMG"
       },
       {
         "period": "03/2018 - 04/2022",
@@ -99,11 +138,36 @@
         "org": "Postbank of Iran",
         "text": "Led 5 people and was sole architect of the platform behind the bank's management and Central Bank reports. I was the main contact for the business departments, designed the solutions, and assigned the work.",
         "systems": [
-          "Regulatory reporting",
-          "ETL pipelines",
-          "API for BI tools",
-          "Branch app"
-        ]
+          {
+            "name": "Regulatory reporting",
+            "tech": [
+              "React",
+              "Node.js",
+              "Docker",
+              "SQL Server"
+            ]
+          },
+          {
+            "name": "ETL pipelines",
+            "tech": [
+              "Node.js",
+              "SQL Server"
+            ]
+          },
+          {
+            "name": "API for BI tools",
+            "tech": [
+              "Node.js"
+            ]
+          },
+          {
+            "name": "Branch app",
+            "tech": [
+              "React Native"
+            ]
+          }
+        ],
+        "short": "PBI Analytics"
       },
       {
         "period": "2009 - 03/2018",
@@ -111,12 +175,46 @@
         "org": "Postbank of Iran",
         "text": "Led 8 engineers on the core banking system and the bank's connection to the national payment networks. I was responsible for delivery, sprint planning, code quality, mentoring, and performance reviews.",
         "systems": [
-          "Core banking",
-          "Shetab payments",
-          "Chakavak clearing",
-          "HR and payroll",
-          "POS and ATM"
-        ]
+          {
+            "name": "Core banking",
+            "tech": [
+              "C#",
+              ".NET",
+              "SQL Server",
+              "NHibernate",
+              "DDD",
+              "UML"
+            ]
+          },
+          {
+            "name": "Shetab payments",
+            "tech": [
+              "Java"
+            ]
+          },
+          {
+            "name": "Chakavak clearing",
+            "tech": [
+              "IBM MQ"
+            ]
+          },
+          {
+            "name": "HR and payroll",
+            "tech": [
+              "VB.NET",
+              "SQL Server",
+              "JavaScript",
+              "UML"
+            ]
+          },
+          {
+            "name": "POS and ATM",
+            "tech": [
+              "C++"
+            ]
+          }
+        ],
+        "short": "PBI Core Banking"
       },
       {
         "period": "07/2007 - 2009",
@@ -124,9 +222,22 @@
         "org": "Postbank of Iran",
         "text": "Banking and business applications in VB.NET, C#, and SQL Server, including database design and query tuning.",
         "systems": [
-          "Banking applications",
-          "Web interfaces"
-        ]
+          {
+            "name": "Banking applications",
+            "tech": [
+              "VB.NET",
+              "C#",
+              "SQL Server"
+            ]
+          },
+          {
+            "name": "Web interfaces",
+            "tech": [
+              "JavaScript"
+            ]
+          }
+        ],
+        "short": "PBI"
       },
       {
         "period": "04/2006 - 07/2007",
@@ -134,8 +245,16 @@
         "org": "RASA-Rayaneh-Sabz Co., Tehran",
         "text": "My first job as a developer: client and server applications in VB.NET, SQL Server, JavaScript, and HTML.",
         "systems": [
-          "Enterprise applications"
-        ]
+          {
+            "name": "Enterprise applications",
+            "tech": [
+              "VB.NET",
+              "SQL Server",
+              "JavaScript"
+            ]
+          }
+        ],
+        "short": "RASA"
       }
     ],
     "advisory": [

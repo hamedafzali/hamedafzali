@@ -49,19 +49,19 @@
   font-size: 0.8rem;
 }
 
-/* With the tree: text scrolls on the left, the tree stays in view. */
-.career-body.with-tree {
+/* With the network: text scrolls on the left, the network stays in view. */
+.career-body.with-graph {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--space-6);
 }
 
-.with-tree .career-stage {
+.with-graph .career-stage {
   grid-column: 2;
   grid-row: 1 / span 2;
 }
 
-/* Room for the last view, where the whole tree comes into sight. */
+/* Room for the last view, where the whole network comes into sight. */
 .career-tail {
   grid-column: 1;
   min-height: 72vh;
@@ -72,7 +72,7 @@
   color: var(--text);
 }
 
-.with-tree .career-steps {
+.with-graph .career-steps {
   grid-column: 1;
   grid-row: 1;
   gap: 0;
@@ -90,43 +90,98 @@
   display: block;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(#000 88%, transparent);
-  -webkit-mask-image: linear-gradient(#000 88%, transparent);
+}
+
+.career-view canvas {
+  cursor: grab;
+  touch-action: pan-y;
+  /* Links that leave the picture fade out instead of being cut off. */
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(transparent, #000 8%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.career-view canvas:active {
+  cursor: grabbing;
 }
 
 .career-label {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 3px 9px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--card);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--band-about) 78%, transparent);
   color: var(--text);
-  font-size: 0.8rem;
-  line-height: 1.3;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
   white-space: nowrap;
   opacity: 0;
+  transition: opacity 0.18s ease;
   pointer-events: none;
 }
 
-.with-tree .career-step {
+.career-label.job {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.career-label.tech {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.career-legend {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+.career-legend li::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--graph-job);
+}
+
+.career-legend .system::before {
+  background: var(--graph-system);
+}
+
+.career-legend .tech::before {
+  background: var(--graph-tech);
+}
+
+.with-graph .career-step {
   display: flex;
   align-items: center;
   min-height: 68vh;
 }
 
-.with-tree .career-card {
+.with-graph .career-card {
   opacity: 0.5;
   transition: opacity 0.3s ease;
 }
 
-.with-tree .career-step.active .career-card {
+.with-graph .career-step.active .career-card {
   opacity: 1;
 }
 
-/* The branches carry the names here; the list stays for screen readers. */
-.with-tree .career-systems {
+/* The network carries the names here; the list stays for screen readers. */
+.with-graph .career-systems {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -136,7 +191,7 @@
 }
 
 @media (max-width: 900px) {
-  .career-body.with-tree {
+  .career-body.with-graph {
     display: block;
   }
 
@@ -158,7 +213,7 @@
     top: 0;
   }
 
-  .with-tree .career-step {
+  .with-graph .career-step {
     min-height: 62vh;
   }
 
@@ -169,5 +224,18 @@
 
   .career-label {
     font-size: 0.72rem;
+  }
+
+  .career-label.job {
+    font-size: 0.82rem;
+  }
+
+  .career-label.tech {
+    font-size: 0.64rem;
+  }
+
+  .career-legend {
+    bottom: 2px;
+    font-size: 0.7rem;
   }
 }
