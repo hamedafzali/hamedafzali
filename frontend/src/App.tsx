@@ -3,6 +3,7 @@ import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Portfolio from "./components/Portfolio";
+import Career from "./components/Career";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ChatWidget from "./components/ChatWidget";
@@ -18,6 +19,7 @@ const Home: React.FC = () => {
       <Hero />
       <Portfolio />
       <AppsTeaser />
+      <Career />
       <About />
       <Contact />
     </>

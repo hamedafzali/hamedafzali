@@ -2,7 +2,7 @@
   "projects": [
     {
       "title": "Core Banking Platform",
-      "description": "Led a team of 8 engineers and architected the core banking platform in .NET and C#: Accounting, Treasury, HR, Branch Operations, and Supervisor workflows. We worked out the processes with the banking departments and mainly followed Domain-Driven Design. It ran on a 15-node SQL Server cluster with 15,000 concurrent users.",
+      "description": "Led a team of 8 engineers and architected the core banking platform in .NET and C#: Accounting, Treasury, HR, Branch Operations, and Supervisor workflows. We worked out the processes with the banking departments and mainly followed Domain-Driven Design. It ran on a 15-node SQL Server cluster with 15,000 concurrent users and ACID-compliant transactions.",
       "category": "enterprise",
       "image": "/core-banking-modernization.jpg",
       "link": "#",
@@ -20,7 +20,7 @@
     },
     {
       "title": "Regulatory Reporting & Analytics Platform",
-      "description": "Led a team of 5 and was sole architect of the platform that replaced scattered manual reports at Postbank of Iran. It brought together data from core banking, 400+ branches, ATMs, and POS for senior management and Central Bank reporting. I later added an API for external BI tools and designed a React Native app for branch reports.",
+      "description": "Led a team of 5 and was sole architect of the platform that replaced scattered manual reports at Postbank of Iran. It brought together data from core banking, 400+ branches, ATMs, and POS for senior management and Central Bank reporting. I later added an API for external BI tools and designed a React Native app for branch reports. I also ran the platform on the bank's own infrastructure and was the 2nd-level contact for all branches.",
       "category": "fintech",
       "image": "/analytics-dashboard.jpg",
       "link": "#",
@@ -135,6 +135,37 @@
         "Performance"
       ],
       "status": "Completed"
+    },
+    {
+      "title": "ColorProof API and Email Sign-In",
+      "description": "Designed the OAuth 2.0 login that ColorProof uses to send email, and worked with the team on an HTTPS API that lets third-party applications use ColorProof. I designed parts of that API myself.",
+      "category": "integration",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": false,
+      "technologies": [
+        "OAuth 2.0",
+        "REST API",
+        "HTTPS",
+        "C#",
+        ".NET"
+      ],
+      "status": "Completed"
+    },
+    {
+      "title": "UI Tests and Long-Term Product Support",
+      "description": "Set up automated UI tests that use ColorProof the way a customer would. I also maintain and improve the Azure DevOps pipelines, and helped the team agree on a branching strategy for long-term support under the EU Cyber Resilience Act.",
+      "category": "enterprise",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": false,
+      "technologies": [
+        "UI Testing",
+        "Azure DevOps",
+        "TDD",
+        "EU Cyber Resilience Act"
+      ],
+      "status": "Active"
     },
     {
       "title": "Shetab National Card Network Integration",

@@ -251,6 +251,66 @@
       "level": 85,
       "category": "leadership",
       "description": "Introduced Jira at PBI for structured work tracking."
+    },
+    {
+      "name": "Business Process Modeling",
+      "level": 85,
+      "category": "architecture",
+      "description": "Processes worked out with the banking departments and modeled in UML."
+    },
+    {
+      "name": "Legacy Modernization",
+      "level": 85,
+      "category": "architecture",
+      "description": "From .NET Framework to .NET 8 and .NET 10 at GMG, from manual reports to one platform at PBI."
+    },
+    {
+      "name": "SOLID",
+      "level": 88,
+      "category": "architecture",
+      "description": "Everyday design principles in .NET code."
+    },
+    {
+      "name": "GDPR",
+      "level": 72,
+      "category": "architecture",
+      "description": "Working under data-protection requirements in banking and at GMG."
+    },
+    {
+      "name": "JavaScript & jQuery",
+      "level": 85,
+      "category": "frontend",
+      "description": "Web front ends since 2006."
+    },
+    {
+      "name": "Requirements Analysis",
+      "level": 92,
+      "category": "leadership",
+      "description": "Main contact for the bank's business departments for 13 years."
+    },
+    {
+      "name": "Sprint Planning",
+      "level": 88,
+      "category": "leadership",
+      "description": "Planned and assigned the work of my teams at PBI."
+    },
+    {
+      "name": "Code Reviews",
+      "level": 90,
+      "category": "leadership",
+      "description": "At PBI as team lead, and at GMG as part of the team."
+    },
+    {
+      "name": "Performance Reviews",
+      "level": 85,
+      "category": "leadership",
+      "description": "Done for my teams at PBI."
+    },
+    {
+      "name": "LLM Integration",
+      "level": 80,
+      "category": "ai",
+      "description": "The chat on this site and the MCP server at GMG."
     }
   ]
 }

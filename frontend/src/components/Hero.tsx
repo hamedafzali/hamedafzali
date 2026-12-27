@@ -12,6 +12,7 @@ const FALLBACK = {
   languages: [
     { name: "English", level: "C1" },
     { name: "German", level: "B1" },
+    { name: "Persian", level: "native" },
   ],
   summary:
     "I have more than 20 years of experience in software, and for 13 of them I led engineering teams at a bank: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
@@ -43,7 +44,6 @@ const Hero: React.FC = () => {
   const location = profile?.location || FALLBACK.location;
   // Only the first word of a level ("B1, working towards B2") fits here.
   const languages = (profile?.languages?.length ? profile.languages : FALLBACK.languages)
-    .filter((l) => !/native/i.test(l.level))
     .map((l) => `${l.name} ${l.level.split(/[ ,]/)[0]}`);
   const pillars = profile?.pillars?.length ? profile.pillars : FALLBACK.pillars;
 

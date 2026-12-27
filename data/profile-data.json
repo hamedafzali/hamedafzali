@@ -81,29 +81,61 @@
     ],
     "timeline": [
       {
-        "period": "2022 - Present",
+        "period": "04/2022 - Present",
         "role": "Senior Full-Stack Engineer",
-        "org": "GMG GmbH & Co. KG, Tübingen"
+        "org": "GMG GmbH & Co. KG, Tübingen",
+        "text": "I design and build features for ColorProof, from printer communication to tools that make life easier for other developers. I also review code, help coordinate feature work, and support junior developers.",
+        "systems": [
+          "Printer integration",
+          "Local CI build tool",
+          "MCP server",
+          "Large PDF processing",
+          "License compliance"
+        ]
       },
       {
-        "period": "2018 - 2022",
+        "period": "03/2018 - 04/2022",
         "role": "Team Lead & Technical Lead, Analytics Platform",
-        "org": "Postbank of Iran"
+        "org": "Postbank of Iran",
+        "text": "Led 5 people and was sole architect of the platform behind the bank's management and Central Bank reports. I was the main contact for the business departments, designed the solutions, and assigned the work.",
+        "systems": [
+          "Regulatory reporting",
+          "ETL pipelines",
+          "API for BI tools",
+          "Branch app"
+        ]
       },
       {
-        "period": "2009 - 2018",
+        "period": "2009 - 03/2018",
         "role": "Team Lead & Technical Lead, Core Banking R&D",
-        "org": "Postbank of Iran"
+        "org": "Postbank of Iran",
+        "text": "Led 8 engineers on the core banking system and the bank's connection to the national payment networks. I was responsible for delivery, sprint planning, code quality, mentoring, and performance reviews.",
+        "systems": [
+          "Core banking",
+          "Shetab payments",
+          "Chakavak clearing",
+          "HR and payroll",
+          "POS and ATM"
+        ]
       },
       {
-        "period": "2007 - 2009",
+        "period": "07/2007 - 2009",
         "role": "Software Developer",
-        "org": "Postbank of Iran"
+        "org": "Postbank of Iran",
+        "text": "Banking and business applications in VB.NET, C#, and SQL Server, including database design and query tuning.",
+        "systems": [
+          "Banking applications",
+          "Web interfaces"
+        ]
       },
       {
-        "period": "2006 - 2007",
+        "period": "04/2006 - 07/2007",
         "role": "Software Developer",
-        "org": "RASA-Rayaneh-Sabz Co., Tehran"
+        "org": "RASA-Rayaneh-Sabz Co., Tehran",
+        "text": "My first job as a developer: client and server applications in VB.NET, SQL Server, JavaScript, and HTML.",
+        "systems": [
+          "Enterprise applications"
+        ]
       }
     ],
     "advisory": [
@@ -152,13 +184,13 @@
       },
       {
         "name": "Persian",
-        "level": "Native"
+        "level": "native"
       }
     ],
     "credentials": [
       {
         "title": "B.Sc. Software Engineering",
-        "issuer": "Azad University, Parand Branch, Tehran",
+        "issuer": "Azad University, Parand Branch, Tehran (part-time, while employed)",
         "year": "2008 - 2013",
         "kind": "degree"
       },

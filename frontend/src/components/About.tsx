@@ -43,7 +43,6 @@ const About: React.FC = () => {
   const highlights = profile?.careerHighlights || [];
   // Older data may not have the about paragraphs yet: fall back to the summary.
   const paragraphs = profile?.about?.length ? profile.about : profile?.summary ? [profile.summary] : [];
-  const timeline = profile?.timeline || [];
   const advisory = profile?.advisory || [];
   const credentials = profile?.credentials || [];
 
@@ -62,18 +61,6 @@ const About: React.FC = () => {
             {paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
-
-            {timeline.length > 0 && (
-              <ol className="about-timeline" aria-label="Career path">
-                {timeline.map((step) => (
-                  <li key={step.period}>
-                    <span className="about-timeline-period">{step.period}</span>
-                    <span className="about-timeline-role">{step.role}</span>
-                    <span className="about-timeline-org">{step.org}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
           </div>
 
           <HowIWork />

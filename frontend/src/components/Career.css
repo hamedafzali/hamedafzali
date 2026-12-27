@@ -1,0 +1,173 @@
+.career {
+  background: var(--band-about);
+}
+
+.career-steps,
+.career-systems {
+  list-style: none;
+}
+
+.career-steps {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.career-period {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--primary-color);
+}
+
+.career-role {
+  margin: 6px 0 2px;
+  font-size: 1.35rem;
+}
+
+.career-org {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.career-text {
+  max-width: 46ch;
+  margin: var(--space-3) 0 0;
+}
+
+.career-systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-3);
+}
+
+.career-systems li {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--tag-text);
+  font-size: 0.8rem;
+}
+
+/* With the tree: text scrolls on the left, the tree stays in view. */
+.career-body.with-tree {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-6);
+}
+
+.with-tree .career-stage {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* Room for the last view, where the whole tree comes into sight. */
+.career-tail {
+  grid-column: 1;
+  min-height: 72vh;
+  margin: 0;
+  padding-top: 6vh;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.with-tree .career-steps {
+  grid-column: 1;
+  grid-row: 1;
+  gap: 0;
+}
+
+.career-view {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 92px);
+  height: calc(100svh - 92px);
+  max-height: 860px;
+}
+
+.career-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(#000 88%, transparent);
+  -webkit-mask-image: linear-gradient(#000 88%, transparent);
+}
+
+.career-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.with-tree .career-step {
+  display: flex;
+  align-items: center;
+  min-height: 68vh;
+}
+
+.with-tree .career-card {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.with-tree .career-step.active .career-card {
+  opacity: 1;
+}
+
+/* The branches carry the names here; the list stays for screen readers. */
+.with-tree .career-systems {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 900px) {
+  .career-body.with-tree {
+    display: block;
+  }
+
+  .career-view {
+    height: 42vh;
+    height: 42svh;
+  }
+
+  .career-stage {
+    position: sticky;
+    top: 64px;
+    z-index: 1;
+    margin: 0 -20px;
+    background: linear-gradient(var(--band-about) 92%, transparent);
+  }
+
+  .career-view {
+    position: relative;
+    top: 0;
+  }
+
+  .with-tree .career-step {
+    min-height: 62vh;
+  }
+
+  .career-tail {
+    min-height: 58vh;
+    padding-top: 14vh;
+  }
+
+  .career-label {
+    font-size: 0.72rem;
+  }
+}
