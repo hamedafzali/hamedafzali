@@ -2,7 +2,7 @@
 
 .contact {
   position: relative;
-  background: var(--bg);
+  background: var(--band-work);
   color: var(--text);
 }
 
@@ -23,7 +23,8 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
-  background: #0d131e;
+  background: var(--sunken);
+  color: var(--text);
 }
 
 .contact-terminal-bar {
@@ -32,7 +33,7 @@
   gap: 7px;
   padding: 11px 14px;
   border-bottom: 1px solid var(--border);
-  background: #151d2c;
+  background: var(--bar);
 }
 
 
@@ -50,7 +51,7 @@
   font-family: var(--font-mono);
   font-size: 0.82rem;
   line-height: 1.7;
-  color: #b8c4d6;
+  color: var(--code-text);
   overflow-wrap: anywhere;
 }
 
@@ -81,13 +82,13 @@
   padding: 14px 16px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #111827;
+  background: var(--card);
   color: var(--text);
   transition: border-color 0.2s ease;
 }
 
 a.contact-method:hover {
-  border-color: rgba(72, 198, 182, 0.5);
+  border-color: var(--accent-line);
   color: var(--text);
 }
 
@@ -99,7 +100,7 @@ a.contact-method:hover {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(72, 198, 182, 0.1);
+  background: var(--accent-tint);
   color: var(--primary-color);
 }
 
@@ -125,7 +126,7 @@ a.contact-method:hover {
   padding: clamp(22px, 3vw, 32px);
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #111827;
+  background: var(--card);
 }
 
 .contact-form-title {
@@ -151,7 +152,7 @@ a.contact-method:hover {
   padding: 12px 14px;
   border: 1px solid var(--field-border);
   border-radius: 10px;
-  background: #0d131e;
+  background: var(--sunken);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -164,15 +165,11 @@ a.contact-method:hover {
   outline: 2px solid var(--primary-color);
   outline-offset: 1px;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(72, 198, 182, 0.18);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .form-input[aria-invalid="true"] {
-  border-color: #f07178;
-}
-
-.form-input[aria-invalid="true"] {
-  border-color: #f07178;
+  border-color: var(--danger);
 }
 
 .form-textarea {
@@ -188,12 +185,12 @@ a.contact-method:hover {
 }
 
 .form-error {
-  background: rgba(240, 113, 120, 0.1);
-  color: #f5a3a8;
+  background: var(--danger-tint);
+  color: var(--danger-text);
 }
 
 .form-success {
-  background: rgba(72, 198, 182, 0.1);
+  background: var(--accent-tint);
   color: var(--primary-color);
 }
 

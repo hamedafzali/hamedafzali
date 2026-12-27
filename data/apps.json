@@ -25,7 +25,7 @@
         "label": "Open Trainova"
       },
       "image": {
-        "src": "/apps/trainova.webp",
+        "src": "/app-images/trainova.webp",
         "alt": "Trainova website with two phone screens: logging a leg press set and today's plan"
       }
     },
@@ -54,7 +54,7 @@
         "label": "Open KoodakBook"
       },
       "image": {
-        "src": "/apps/koodakbook.webp",
+        "src": "/app-images/koodakbook.webp",
         "alt": "KoodakBook website in Persian with a tablet showing a letter-sound exercise"
       }
     },

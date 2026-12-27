@@ -98,11 +98,7 @@ const Contact: React.FC = () => {
     <section id="contact" className="contact">
       <div className="container">
         <header className="section-head">
-          <h2 className="section-title">
-            <span className="code-bracket" aria-hidden="true">{"<"}</span>
-            <span className="code-tag">contact</span>
-            <span className="code-bracket" aria-hidden="true">{"/>"}</span>
-          </h2>
+          <h2 className="section-title">Contact</h2>
           <p className="section-subtitle">{profile?.contactIntro || ""}</p>
         </header>
 

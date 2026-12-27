@@ -43,6 +43,7 @@ I led engineering teams at a bank for 13 years: understanding what the business 
 
 ### 🏗️ Systems Integration & Architecture
 
+- **Local CI Build Tool** - Designed and built a tool that runs the CI build from its YAML definition in Docker on a developer's machine at GMG
 - **Large PDF Processing** - Cut opening time for complex customer PDFs from over 1 hour to under 1 minute at GMG
 - **.NET Upgrades** - Contributed to the .NET Framework to .NET 8 migration and the .NET 10 upgrade at GMG
 - **Hardware-Software Integration** - Designed and built the IPC layer for printer hardware integration using Named Pipes and socket programming

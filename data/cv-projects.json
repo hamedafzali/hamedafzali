@@ -38,6 +38,22 @@
       "duration": "2018 - 2022"
     },
     {
+      "title": "Local CI Build Tool",
+      "description": "Designed and built a tool that lets developers run our CI build on their own machine. It reads the same YAML build definition as Azure DevOps and builds the whole project in Docker, so it does not matter what is installed locally. The architecture and most of the development are mine; other developers added to it later.",
+      "category": "cloud",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": true,
+      "technologies": [
+        "Docker",
+        "YAML",
+        "CI/CD",
+        "Azure DevOps",
+        "Developer Tooling"
+      ],
+      "status": "Completed"
+    },
+    {
       "title": "GMG ColorProof: Printer Integration",
       "description": "I designed and built the layer that connects ColorProof, GMG's proofing software, to the printer hardware over Named Pipes and sockets. Later I added direct TCP printing with live printer and ink status for third-party large-format printers, and network discovery so Mac users can find ColorProof like a normal printer.",
       "category": "integration",
@@ -60,7 +76,7 @@
       "category": "enterprise",
       "image": "/cloud-migration.jpg",
       "link": "#",
-      "featured": true,
+      "featured": false,
       "technologies": [
         "CI/CD",
         "Azure DevOps",

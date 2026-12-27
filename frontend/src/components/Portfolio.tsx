@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import "./Portfolio.css";
+import { withViewTransition } from "../services/viewTransition";
 import ApiService, { Project } from "../services/api";
 import AiRobot from "./AiRobot";
 
@@ -48,6 +49,10 @@ const Portfolio: React.FC = () => {
 
   const visible = projects.filter((p) => matches(p, filter));
 
+  // Cards glide to their new places where the browser can do it.
+  const choose = (id: string) =>
+    withViewTransition("filtering", () => setFilter(id));
+
   const toggle = (id: string) =>
     setExpanded((prev) => {
       const next = new Set(prev);
@@ -59,11 +64,7 @@ const Portfolio: React.FC = () => {
     <section id="portfolio" className="portfolio">
       <div className="container">
         <header className="section-head">
-          <h2 className="section-title">
-            <span className="code-bracket" aria-hidden="true">{"<"}</span>
-            <span className="code-tag">work</span>
-            <span className="code-bracket" aria-hidden="true">{"/>"}</span>
-          </h2>
+          <h2 className="section-title">Selected work</h2>
           <p className="section-subtitle">
             Systems I designed, led, or built, from national payment
             networks to printer hardware.
@@ -77,7 +78,7 @@ const Portfolio: React.FC = () => {
                   type="button"
                   className={`filter-tab ${filter === id ? "active" : ""}`}
                   aria-pressed={filter === id}
-                  onClick={() => setFilter(id)}
+                  onClick={() => choose(id)}
                 >
                   {id === "ai" && (
                     <AiRobot className="filter-robot" size={24} flat />
@@ -100,7 +101,11 @@ const Portfolio: React.FC = () => {
             const tags = project.technologies || [];
             const active = (project.status || "").toLowerCase() === "active";
             return (
-              <li key={id} className="project-card">
+              <li
+                key={id}
+                className="project-card"
+                style={{ "--vt-name": `card-${id.replace(/[^a-zA-Z0-9_-]/g, "-")}` } as React.CSSProperties}
+              >
                 <div className="project-meta">
                   <span className={`project-status ${active ? "active" : ""}`}>
                     {active ? "Current" : project.status || "Completed"}

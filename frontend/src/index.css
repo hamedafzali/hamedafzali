@@ -2,20 +2,6 @@
    (non-render-blocking + preconnect) rather than an @import here. */
 
 :root {
-  /* Dark theme (default) */
-  --bg: #0b0f16;
-  --bg-alt: #0f1623;
-  --surface: rgba(18, 25, 38, 0.9);
-  --surface-strong: #141c2b;
-  --text: #e7ebf2;
-  --muted: #a7b0c0;
-  --border: rgba(110, 130, 160, 0.25);
-  --field-border: #5f6f8a;
-  --primary-color: #48c6b6;
-  --secondary-color: #3c6df0;
-  --accent-color: #8bd3ff;
-  --shadow-lg: 0 30px 60px rgba(9, 14, 22, 0.55);
-  --shadow-md: 0 18px 40px rgba(9, 14, 22, 0.4);
   --font-sans: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
 
@@ -28,37 +14,135 @@
   --space-6: 2.5rem;
   --space-8: 4rem;
 
+  /* macOS window controls: the same in both themes */
+  --tl-close: #ff5f57;
+  --tl-close-glyph: #4d0000;
+  --tl-min: #febc2e;
+  --tl-min-glyph: #995700;
+  --tl-zoom: #28c840;
+  --tl-zoom-glyph: #006500;
+  --tl-ring: rgba(0, 0, 0, 0.25);
+}
+
+/* Dark theme (default). Terminal and chat machine windows stay dark in the
+   light theme, so they share these values. */
+:root,
+[data-theme="light"] .contact-terminal,
+[data-theme="light"] .machine {
+  color-scheme: dark;
+  --bg: #0b0f16;
+  --bg-alt: #0f1623;
+  --band-work: var(--bg);
+  --band-about: var(--bg-alt);
+  --surface: rgba(18, 25, 38, 0.9);
+  --surface-strong: #141c2b;
+  --card: #111827;
+  --sunken: #0d131e;
+  --bar: #151d2c;
+  --pillars-bg: rgba(17, 24, 39, 0.6);
+  --subtle: rgba(255, 255, 255, 0.02);
+  --hover: rgba(255, 255, 255, 0.05);
+  --text: #e7ebf2;
+  --muted: #a7b0c0;
+  --code-text: #b8c4d6;
+  --tag-text: #c3cad6;
+  --border: rgba(110, 130, 160, 0.25);
+  --field-border: #5f6f8a;
+  --primary-color: #48c6b6;
+  --secondary-color: #3c6df0;
+  --accent-color: #8bd3ff;
+  --on-accent: #04141a;
+  --accent-hover: #5fd6c6;
+  --accent-faint: rgba(72, 198, 182, 0.06);
+  --accent-tint: rgba(72, 198, 182, 0.1);
+  --accent-soft: rgba(72, 198, 182, 0.15);
+  --accent-line: rgba(72, 198, 182, 0.5);
+  --accent-clear: rgba(72, 198, 182, 0);
+  --chart-hover: rgba(139, 211, 255, 0.08);
+  --chart-tint: rgba(139, 211, 255, 0.14);
+  --danger: #f07178;
+  --danger-text: #f5a3a8;
+  --danger-tint: rgba(240, 113, 120, 0.11);
+  --danger-line: rgba(240, 113, 120, 0.6);
+  --up: #5fd39a;
+  --down: #f08c8c;
+  --warn: #f0c05a;
+  --warn-line: rgba(240, 192, 90, 0.5);
+  --warn-faint: rgba(240, 192, 90, 0.025);
+  --crate-border: #a07a32;
+  --crate-bg: #3a2d14;
+  --idle: #5b6678;
+  --light-off: #2b3548;
+  --belt-a: #2b3548;
+  --belt-b: #1a2232;
+  --machine-bg: #0a0f18;
+  --count-opacity: 0.7;
+  --nav-bg: rgba(11, 15, 22, 0.6);
+  --nav-bg-scrolled: rgba(11, 15, 22, 0.9);
+  --menu-bg: #0e1420;
+  --menu-shadow: rgba(0, 0, 0, 0.5);
+  --backdrop: rgba(5, 8, 12, 0.6);
+  --shadow-lg: 0 30px 60px rgba(9, 14, 22, 0.55);
+  --shadow-md: 0 18px 40px rgba(9, 14, 22, 0.4);
+  --hero-bg:
+    radial-gradient(circle at 12% 18%, rgba(72, 198, 182, 0.12), transparent 45%),
+    linear-gradient(180deg, #0b0f16 0%, #0c121d 60%, #0d1422 100%);
+  --hero-grid: rgba(255, 255, 255, 0.022);
   --page-bg:
     radial-gradient(circle at top left, rgba(72, 198, 182, 0.12), transparent 45%),
     radial-gradient(circle at 20% 80%, rgba(60, 109, 240, 0.15), transparent 50%),
     linear-gradient(180deg, #0a0f16 0%, #0b111c 45%, #0d1423 100%);
 }
 
-/*
- * Light theme, opt-in via [data-theme="light"] only.
- * NOT auto-applied via prefers-color-scheme yet: several components still
- * have hardcoded dark backgrounds (editors, expertise panel, nav), so a
- * full auto-light render is not readable until those are tokenized.
- * Re-enable the prefers-color-scheme block once that migration lands.
- */
 [data-theme="light"] {
-  --bg: #f7f9fc;
-  --bg-alt: #eef2f8;
-  --surface: rgba(255, 255, 255, 0.92);
+  color-scheme: light;
+  --bg: #f7f5f0;
+  --bg-alt: #efece4;
+  --band-work: #efece4;
+  --band-about: #f7f5f0;
+  --surface: #ffffff;
   --surface-strong: #ffffff;
-  --text: #0d1423;
-  --muted: #4a5568;
-  --border: rgba(20, 30, 50, 0.12);
-  --field-border: #6b7689;
-  --primary-color: #0f9d8f;
+  --card: #ffffff;
+  --sunken: #fbfaf7;
+  --bar: #efece4;
+  --pillars-bg: #ffffff;
+  --subtle: #f1efe9;
+  --hover: rgba(27, 36, 48, 0.06);
+  --text: #1b2430;
+  --muted: #55606e;
+  --code-text: #3d4753;
+  --tag-text: #3d4753;
+  --border: rgba(27, 36, 48, 0.16);
+  --field-border: #767c87;
+  --primary-color: #0b6b63;
   --secondary-color: #2c54c9;
-  --accent-color: #2b8bd6;
-  --shadow-lg: 0 30px 60px rgba(20, 30, 50, 0.12);
-  --shadow-md: 0 18px 40px rgba(20, 30, 50, 0.1);
-  --page-bg:
-    radial-gradient(circle at top left, rgba(15, 157, 143, 0.08), transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(44, 84, 201, 0.08), transparent 50%),
-    linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+  --accent-color: #0b6b63;
+  --on-accent: #ffffff;
+  --accent-hover: #08544e;
+  --accent-faint: rgba(11, 107, 99, 0.06);
+  --accent-tint: rgba(11, 107, 99, 0.09);
+  --accent-soft: rgba(11, 107, 99, 0.12);
+  --accent-line: rgba(11, 107, 99, 0.5);
+  --accent-clear: rgba(11, 107, 99, 0);
+  --chart-hover: rgba(11, 107, 99, 0.08);
+  --chart-tint: rgba(11, 107, 99, 0.12);
+  --danger: #b3261e;
+  --danger-text: #9c1f19;
+  --danger-tint: rgba(179, 38, 30, 0.08);
+  --danger-line: rgba(179, 38, 30, 0.6);
+  --up: #17703f;
+  --down: #b3261e;
+  --count-opacity: 1;
+  --nav-bg: rgba(247, 245, 240, 0.85);
+  --nav-bg-scrolled: rgba(247, 245, 240, 0.95);
+  --menu-bg: #ffffff;
+  --menu-shadow: rgba(27, 36, 48, 0.18);
+  --backdrop: rgba(27, 36, 48, 0.35);
+  --shadow-lg: 0 24px 48px rgba(27, 36, 48, 0.12);
+  --shadow-md: 0 10px 30px rgba(27, 36, 48, 0.1);
+  --hero-bg: #f7f5f0;
+  --hero-grid: transparent;
+  --page-bg: #f7f5f0;
 }
 
 * {
@@ -79,10 +163,10 @@ body {
   background-attachment: fixed;
   color: var(--text);
   line-height: 1.7;
-  transition: background-color 0.3s ease, color 0.3s ease;
   /* Prevent off-canvas elements (e.g. the closed mobile nav at right:-100%)
-     from creating horizontal scroll. */
-  overflow-x: hidden;
+     from creating horizontal scroll. `clip`, not `hidden`: a scroll
+     container here would freeze the view() timelines. */
+  overflow-x: clip;
 }
 
 a {
@@ -134,36 +218,20 @@ p {
   color: var(--muted);
 }
 
-/* Shared section header: <name /> in mono, plain-language subtitle. */
+/* Shared section header: plain title, plain-language subtitle. */
 .section-head {
   margin-bottom: clamp(40px, 5vw, 64px);
-  text-align: center;
 }
 
 .section-title {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
   margin-bottom: var(--space-3);
-  font-family: var(--font-mono);
   font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 400;
 }
 
 .section-subtitle {
   max-width: 56ch;
-  margin: 0 auto;
+  margin: 0;
   color: var(--muted);
-}
-
-.code-bracket {
-  color: var(--primary-color);
-}
-
-.code-tag {
-  color: var(--text);
-  font-weight: 600;
 }
 
 /* Accessibility utilities */
@@ -192,7 +260,7 @@ p {
   z-index: 1000;
   padding: 12px 20px;
   background: var(--primary-color);
-  color: #04141a;
+  color: var(--on-accent);
   font-weight: 600;
   border-radius: 0 0 8px 0;
   transition: top 0.2s ease;
@@ -200,7 +268,7 @@ p {
 
 .skip-link:focus {
   top: 0;
-  color: #04141a;
+  color: var(--on-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -233,4 +301,85 @@ p {
 
 .ai-robot.is-3d .ai-robot-3d {
   opacity: 1;
+}
+
+/* ---- Motion. Everything below is an enhancement: without support, with
+   reduced motion, or in print, content is simply there. ---- */
+
+/* Theme change: a circle grows from the toggle (see ThemeToggle). */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+.theme-switching .navigation,
+.theme-switching .project-card {
+  view-transition-name: none !important;
+}
+
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Filter tabs: cards move to their new places. */
+.filtering .project-card {
+  view-transition-name: var(--vt-name);
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.28s;
+}
+
+::view-transition-group(site-nav) {
+  z-index: 10;
+}
+
+/* Short fade between / and /apps. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-head,
+    .apps-teaser-inner,
+    .highlight-card,
+    .expertise-panel,
+    .about-credentials,
+    .contact-method,
+    .contact-form,
+    .portfolio .project-card,
+    .apps-group ~ .apps-group .project-card {
+      animation-name: reveal;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(60%, 180px);
+    }
+
+    /* The first heading of /apps is above the fold. */
+    .apps .section-head {
+      animation: none;
+    }
+  }
+}
+
+/* `translate`, so the hover lift on cards (transform) still works. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }

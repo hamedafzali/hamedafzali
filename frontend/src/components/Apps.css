@@ -3,7 +3,7 @@
 .apps {
   min-height: 100vh;
   padding: clamp(104px, 13vh, 144px) 0 140px;
-  background: var(--bg);
+  background: var(--band-work);
 }
 
 .apps-status {
@@ -115,10 +115,10 @@
   padding: 0 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #0d131e;
+  background: var(--sunken);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: #b8c4d6;
+  color: var(--code-text);
 }
 
 .app-copy {

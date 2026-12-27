@@ -179,11 +179,7 @@ const Apps: React.FC = () => {
     <section className="apps" aria-labelledby="apps-title">
       <div className="container">
         <header className="section-head">
-          <h1 className="section-title" id="apps-title">
-            <span className="code-bracket" aria-hidden="true">{"<"}</span>
-            <span className="code-tag">apps</span>
-            <span className="code-bracket" aria-hidden="true">{"/>"}</span>
-          </h1>
+          <h1 className="section-title" id="apps-title">Apps</h1>
           <p className="section-subtitle">
             Apps you can open or install, and packages you can add to your own project.
           </p>

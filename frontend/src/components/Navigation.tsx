@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useCallback } from "react";
 import "./Navigation.css";
+import ThemeToggle from "./ThemeToggle";
 import { usePortfolioData } from "../context/PortfolioData";
 
 // Section links are static so the menu never depends on an API response.
 const NAV_ITEMS = [
-  { id: "portfolio", label: "work" },
-  { id: "about", label: "about" },
-  { id: "apps", label: "apps" },
-  { id: "contact", label: "contact" },
+  { id: "portfolio", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "apps", label: "Apps" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const CV_URL = "/Hamed_Afzali_CV.pdf";
@@ -77,7 +78,7 @@ const Navigation: React.FC = () => {
             className={`nav-menu ${isMobileMenuOpen ? "open" : ""}`}
           >
             <ul className="nav-links">
-              {NAV_ITEMS.map((item, index) => {
+              {NAV_ITEMS.map((item) => {
                 const isPage = item.id === "apps";
                 const active = isPage ? onApps : activeId === item.id;
                 return (
@@ -88,9 +89,6 @@ const Navigation: React.FC = () => {
                       aria-current={active ? (isPage ? "page" : "true") : undefined}
                       onClick={closeMenu}
                     >
-                      <span className="nav-index" aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       <span className="nav-text">{item.label}</span>
                     </a>
                   </li>
@@ -111,6 +109,8 @@ const Navigation: React.FC = () => {
             </a>
           </div>
 
+          <ThemeToggle />
+
           <button
             className={`mobile-menu-toggle ${isMobileMenuOpen ? "open" : ""}`}
             onClick={() => setIsMobileMenuOpen((open) => !open)}
@@ -124,6 +124,7 @@ const Navigation: React.FC = () => {
           </button>
         </div>
       </div>
+      <span className="scroll-progress" aria-hidden="true" />
       {isMobileMenuOpen && (
         <div className="nav-backdrop" onClick={closeMenu} aria-hidden="true" />
       )}

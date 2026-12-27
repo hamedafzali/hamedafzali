@@ -1,6 +1,5 @@
 import React from "react";
 import "./Hero.css";
-import WindowControls from "./WindowControls";
 import { openChat, usePortfolioData } from "../context/PortfolioData";
 import { CV_URL } from "./Navigation";
 
@@ -104,10 +103,6 @@ const Hero: React.FC = () => {
           </div>
 
           <figure className="hero-photo">
-            <div className="hero-window" aria-hidden="true">
-              <WindowControls />
-              <span className="hero-window-title">hamed-afzali.jpg</span>
-            </div>
             <picture>
               <source srcSet="/hamed-afzali.webp" type="image/webp" />
               <img
@@ -122,11 +117,8 @@ const Hero: React.FC = () => {
 
         <h2 className="sr-only">What I do</h2>
         <ul className="hero-pillars">
-          {pillars.map((pillar, index) => (
+          {pillars.map((pillar) => (
             <li className="hero-pillar" key={pillar.title}>
-              <span className="hero-pillar-index" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
               <h3 className="hero-pillar-title">{pillar.title}</h3>
               <p className="hero-pillar-text">{pillar.text}</p>
             </li>

@@ -89,10 +89,6 @@ export interface Contact {
   createdAt?: string;
 }
 
-export interface CodeDisplay {
-  codeLines: string[];
-}
-
 export interface ProfileData {
   _id?: string;
   name: string;
@@ -204,20 +200,6 @@ class ApiService {
       return response.json();
     } catch (error) {
       console.error("Error fetching skills:", error);
-      throw error;
-    }
-  }
-
-  // Code Display API
-  static async getCodeDisplay(): Promise<string[]> {
-    try {
-      const response = await fetch(`${API_BASE_URL}/code-display`);
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      return response.json();
-    } catch (error) {
-      console.error("Error fetching code display:", error);
       throw error;
     }
   }

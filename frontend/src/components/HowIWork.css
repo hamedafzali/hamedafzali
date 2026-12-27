@@ -1,0 +1,136 @@
+/* A vertical path of five steps. Static, it is complete: line drawn and every
+   node lit. Scrolling only replays that drawing where supported. */
+
+.how-steps {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.how-step {
+  position: relative;
+  padding: 12px 16px 12px 44px;
+  border-radius: 12px;
+  view-timeline-name: --how-step;
+  isolation: isolate;
+}
+
+.how-step-title {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.how-step p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Background wash on its own layer, so only opacity changes. */
+.how-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--accent-tint);
+  opacity: 0;
+}
+
+.how-step:hover::before,
+.how-step:focus-visible::before {
+  opacity: 1;
+}
+
+.how-step:focus-visible {
+  border-radius: 12px;
+}
+
+/* Node: a filled dot with a ring. */
+.how-step::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  border: 3px solid var(--band-about);
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+/* Path to the next node, drawn on the heading so it can scale on its own. */
+.how-step:not(:last-child) .how-step-title::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: -24px;
+  left: 18px;
+  width: 2px;
+  background: var(--primary-color);
+  transform-origin: top;
+}
+
+/* Unlit track underneath. */
+.how-step:not(:last-child) p::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: -24px;
+  left: 18px;
+  z-index: -1;
+  width: 2px;
+  background: var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .how-step::before {
+    transition: opacity 0.2s ease;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .how-step::after {
+      animation-name: howNode;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --how-step;
+      animation-range: entry 80% cover 30%;
+    }
+
+    .how-step:not(:last-child) .how-step-title::before {
+      animation-name: howLine;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --how-step;
+      animation-range: cover 25% cover 45%;
+    }
+  }
+}
+
+@keyframes howNode {
+  from {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes howLine {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

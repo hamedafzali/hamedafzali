@@ -1,9 +1,9 @@
-/* About: narrative + code card, highlights, grouped expertise.
+/* About: narrative + "How I work", highlights, grouped expertise.
    Shared section header styles live in index.css. */
 
 .about {
   position: relative;
-  background: var(--bg-alt);
+  background: var(--band-about);
   color: var(--text);
 }
 
@@ -25,73 +25,6 @@
   font-size: clamp(1.1rem, 1.6vw, 1.25rem);
   line-height: 1.7;
   color: var(--text);
-}
-
-/* Code card */
-.about-editor {
-  /* Stays in view while the longer narrative and timeline scroll past. */
-  position: sticky;
-  top: 96px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
-  background: #0d131e;
-  box-shadow: var(--shadow-md);
-}
-
-.about-editor-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  background: #151d2c;
-}
-
-
-.about-editor-title {
-  margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-/* Ghost and typed layers share one grid cell so the box never resizes. */
-.about-editor-code {
-  display: grid;
-  margin: 0;
-  padding: 18px 20px;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.7;
-  color: #b8c4d6;
-}
-
-.about-editor-code code {
-  grid-area: 1 / 1;
-  white-space: pre;
-  font: inherit;
-}
-
-.about-editor-ghost {
-  visibility: hidden;
-}
-
-.about-editor-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 1.05em;
-  margin-left: 1px;
-  vertical-align: text-bottom;
-  background: var(--primary-color);
-  animation: caret 1s steps(1) infinite;
-}
-
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
 }
 
 /* Blocks */
@@ -120,15 +53,7 @@
   padding: 22px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #111827;
-}
-
-.highlight-index {
-  display: block;
-  margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--primary-color);
+  background: var(--card);
 }
 
 .highlight-card .highlight-figure {
@@ -153,7 +78,7 @@
   margin: 0;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #111827;
+  background: var(--card);
   overflow: hidden;
 }
 
@@ -198,7 +123,7 @@
   padding: 5px 11px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--subtle);
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--text);
@@ -239,7 +164,7 @@
   height: 9px;
   border: 2px solid var(--primary-color);
   border-radius: 50%;
-  background: var(--bg-alt);
+  background: var(--band-about);
 }
 
 .about-timeline li:first-child::before {
@@ -265,11 +190,6 @@
 @media (max-width: 900px) {
   .about-intro {
     grid-template-columns: 1fr;
-  }
-
-  /* The code card repeats facts shown elsewhere; skip it on small screens. */
-  .about-editor {
-    display: none;
   }
 
   .highlights-grid,

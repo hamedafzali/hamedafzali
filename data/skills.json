@@ -172,7 +172,7 @@
       "name": "Docker",
       "level": 88,
       "category": "cloud",
-      "description": "Containerized builds and deployments."
+      "description": "Containerized builds and deployments, including the local CI build tool at GMG."
     },
     {
       "name": "CI/CD",

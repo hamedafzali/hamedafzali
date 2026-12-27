@@ -133,11 +133,11 @@
 }
 
 .stats-change.up {
-  color: #5fd39a;
+  color: var(--up);
 }
 
 .stats-change.down {
-  color: #f08c8c;
+  color: var(--down);
 }
 
 .stats-grid {
@@ -194,7 +194,7 @@
 }
 
 .stats-col.active {
-  background: rgba(139, 211, 255, 0.08);
+  background: var(--chart-hover);
 }
 
 .stats-axis {
@@ -234,7 +234,7 @@
 .stats-row-bar {
   position: absolute;
   inset: 0 auto 0 0;
-  background: rgba(139, 211, 255, 0.14);
+  background: var(--chart-tint);
   border-radius: 8px;
 }
 
@@ -267,7 +267,7 @@
 }
 
 .stats-error {
-  color: #f08c8c;
+  color: var(--down);
   margin: 8px 0;
 }
 
@@ -307,6 +307,6 @@
   border: 0;
   border-radius: 10px;
   background: var(--primary-color);
-  color: #06201c;
+  color: var(--on-accent);
   font-weight: 600;
 }

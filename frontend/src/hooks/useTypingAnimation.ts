@@ -20,6 +20,7 @@ export function useTypingAnimation(
     let charIndex = 0;
     setIsTyping(true);
 
+    let timeout = 0;
     const interval = setInterval(() => {
       if (charIndex <= current.length) {
         setText(current.slice(0, charIndex));
@@ -27,15 +28,18 @@ export function useTypingAnimation(
       } else {
         clearInterval(interval);
         setIsTyping(false);
-        setTimeout(() => {
+        // Each command once; the last one stays on screen.
+        if (index >= strings.length - 1) return;
+        timeout = window.setTimeout(() => {
           setText("");
-          setIndex((prev) => (prev + 1) % strings.length);
+          setIndex((prev) => prev + 1);
         }, pauseAfter);
       }
     }, charDelay);
 
     return () => {
       clearInterval(interval);
+      clearTimeout(timeout);
       setIsTyping(false);
     };
   }, [index, strings, charDelay, pauseAfter]);

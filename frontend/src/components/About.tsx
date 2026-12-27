@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import "./About.css";
-import WindowControls from "./WindowControls";
-import ApiService, { Skill } from "../services/api";
+import HowIWork from "./HowIWork";
+import { Skill } from "../services/api";
 import { usePortfolioData } from "../context/PortfolioData";
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -20,48 +20,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 // Display order of skill groups: architecture and leadership first.
 const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS);
 
-const prefersReducedMotion = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-// Types the code out character by character. The full text is rendered
-// invisibly underneath, so the editor has its final height from the start.
-const useTypedText = (full: string, speed = 18) => {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!full) return;
-    if (prefersReducedMotion()) {
-      setCount(full.length);
-      return;
-    }
-    setCount(0);
-    const timer = setInterval(() => {
-      setCount((c) => {
-        if (c >= full.length) {
-          clearInterval(timer);
-          return c;
-        }
-        return c + 1;
-      });
-    }, speed);
-    return () => clearInterval(timer);
-  }, [full, speed]);
-  return full.slice(0, count);
-};
-
 const About: React.FC = () => {
   const { profile, skills } = usePortfolioData();
-  const [codeLines, setCodeLines] = useState<string[]>([]);
-
-  useEffect(() => {
-    ApiService.getCodeDisplay()
-      .then(setCodeLines)
-      .catch(() => setCodeLines([]));
-  }, []);
-
-  const fullCode = codeLines.join("\n");
-  const typedCode = useTypedText(fullCode);
-
   const skillGroups = useMemo(() => {
     const groups = new Map<string, Skill[]>();
     skills.forEach((skill) => {
@@ -91,11 +51,7 @@ const About: React.FC = () => {
     <section id="about" className="about">
       <div className="container">
         <header className="section-head">
-          <h2 className="section-title">
-            <span className="code-bracket" aria-hidden="true">{"<"}</span>
-            <span className="code-tag">about</span>
-            <span className="code-bracket" aria-hidden="true">{"/>"}</span>
-          </h2>
+          <h2 className="section-title">About</h2>
           <p className="section-subtitle">
             Architecture, delivery, and the teams that make both work.
           </p>
@@ -120,21 +76,7 @@ const About: React.FC = () => {
             )}
           </div>
 
-          {fullCode && (
-            <div className="about-editor" aria-hidden="true">
-              <div className="about-editor-bar">
-                <WindowControls />
-                <span className="about-editor-title">how-i-work.ts</span>
-              </div>
-              <pre className="about-editor-code">
-                <code className="about-editor-ghost">{fullCode}</code>
-                <code className="about-editor-typed">
-                  {typedCode}
-                  <span className="about-editor-cursor" />
-                </code>
-              </pre>
-            </div>
-          )}
+          <HowIWork />
         </div>
 
         {(advisory.length > 0 || credentials.length > 0) && (

@@ -1,6 +1,6 @@
 .apps-teaser {
   padding-bottom: clamp(56px, 7vw, 88px);
-  background: var(--bg);
+  background: var(--band-work);
 }
 
 .apps-teaser-inner {
@@ -12,7 +12,7 @@
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: #111827;
+  background: var(--card);
 }
 
 .apps-teaser-inner p {
