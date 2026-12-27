@@ -230,3 +230,9 @@ This project is open source and available under the [MIT License](LICENSE).
 ## Support
 
 For support and questions, please open an issue in the repository.
+
+## Adding an app
+
+1. Add an entry to `data/apps.json`. The order in the file is the order on `/apps`.
+2. Upload the build to GitHub Releases and put its URL, size and release page under `download`. Packages use `install` instead. Leave both `null` for anything without a public build.
+3. Commit and deploy. The server seeds the database on start.
