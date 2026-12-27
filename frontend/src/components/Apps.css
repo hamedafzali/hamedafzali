@@ -1,0 +1,160 @@
+/* /apps: reuses the .project-card look from Portfolio.css. */
+
+.apps {
+  min-height: 100vh;
+  padding: clamp(104px, 13vh, 144px) 0 140px;
+  background: var(--bg);
+}
+
+.apps-status {
+  min-height: 60vh;
+  text-align: center;
+}
+
+.apps-status a {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.apps-group + .apps-group {
+  margin-top: 56px;
+}
+
+.apps-group-title {
+  margin-bottom: var(--space-4);
+  font-size: 1.5rem;
+}
+
+.apps-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.apps-list-download {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apps .project-card {
+  min-width: 0;
+}
+
+.apps .project-description {
+  margin: 0;
+}
+
+.project-card.app-download {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 40px;
+  align-items: center;
+}
+
+.app-download-side {
+  display: grid;
+  gap: 12px;
+  max-width: 340px;
+}
+
+.app-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.app-links .project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.app-package-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.apps-list-packages .technologies {
+  margin-top: 0;
+}
+
+.apps-list-packages .project-actions {
+  margin-top: 12px;
+  padding-top: 4px;
+}
+
+.app-command {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.app-command code {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0d131e;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #b8c4d6;
+}
+
+.app-copy {
+  flex: none;
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-copy:hover {
+  border-color: var(--primary-color);
+}
+
+.project-card.app-dev {
+  border-style: dashed;
+}
+
+.app-dev .project-actions {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.app-dev .technologies {
+  margin: 0;
+  padding-top: 0;
+}
+
+.apps-list-development .project-description,
+.apps-list-development .technologies {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 768px) {
+  .apps-list,
+  .project-card.app-download {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-download-side {
+    max-width: none;
+  }
+}

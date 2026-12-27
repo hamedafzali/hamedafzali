@@ -10,6 +10,7 @@
   --text: #e7ebf2;
   --muted: #a7b0c0;
   --border: rgba(110, 130, 160, 0.25);
+  --field-border: #5f6f8a;
   --primary-color: #48c6b6;
   --secondary-color: #3c6df0;
   --accent-color: #8bd3ff;
@@ -48,6 +49,7 @@
   --text: #0d1423;
   --muted: #4a5568;
   --border: rgba(20, 30, 50, 0.12);
+  --field-border: #6b7689;
   --primary-color: #0f9d8f;
   --secondary-color: #2c54c9;
   --accent-color: #2b8bd6;

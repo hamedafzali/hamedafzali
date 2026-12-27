@@ -6,10 +6,26 @@ import Portfolio from "./components/Portfolio";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ChatWidget from "./components/ChatWidget";
+import AppsTeaser from "./components/AppsTeaser";
+import useHashScroll from "./hooks/useHashScroll";
 import { PortfolioDataProvider } from "./context/PortfolioData";
 import "./App.css";
 
-function App() {
+const Home: React.FC = () => {
+  useHashScroll();
+  return (
+    <>
+      <Hero />
+      <Portfolio />
+      <AppsTeaser />
+      <About />
+      <Contact />
+    </>
+  );
+};
+
+// The shell shared by every public page. Without children it is the homepage.
+function App({ children }: { children?: React.ReactNode }) {
   return (
     <PortfolioDataProvider>
       <div className="App">
@@ -17,12 +33,7 @@ function App() {
           Skip to content
         </a>
         <Navigation />
-        <main id="main-content">
-          <Hero />
-          <About />
-          <Portfolio />
-          <Contact />
-        </main>
+        <main id="main-content">{children ?? <Home />}</main>
         <Footer />
         <ChatWidget />
       </div>

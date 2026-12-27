@@ -1,64 +1,96 @@
 {
   "projects": [
     {
-      "title": "GMG Print Workflow SaaS Platform",
-      "description": "Senior engineer on GMG's multi-tenant SaaS product for professional print hardware, working in a SAFe Agile team. My ongoing work covers the security and identity layer (REST APIs with OAuth2, JWT, and fine-grained tenant permissions using Authzed), the IPC layer between the software and the printers (Named Pipes and sockets), CI/CD pipelines in Azure DevOps with Docker, automated tests including Cypress E2E, and React and TypeScript features in the frontend.",
-      "category": "enterprise",
-      "image": "/api-gateway.jpg",
-      "link": "#",
-      "featured": true,
-      "technologies": [
-        ".NET 8",
-        "C#",
-        "OAuth2",
-        "JWT",
-        "Authzed",
-        "Named Pipes",
-        "React",
-        "TypeScript",
-        "Azure DevOps",
-        "Docker"
-      ],
-      "status": "Active",
-      "duration": "2022 - Present"
-    },
-    {
-      "title": ".NET Framework to .NET 8 Migration",
-      "description": "Helped make the decision to move the product from .NET Framework to .NET 8 and lead the migration work, including moving local storage from SQL CE to SQLite. The codebase is large and commercial, so the work is done step by step while the product stays in production.",
+      "title": "Core Banking Platform",
+      "description": "Led a team of 8 engineers and architected the core banking platform in .NET and C#: Accounting, Treasury, HR, Branch Operations, and Supervisor workflows. We worked out the processes with the banking departments and mainly followed Domain-Driven Design. It ran on a 15-node SQL Server cluster with 15,000 concurrent users.",
       "category": "enterprise",
       "image": "/core-banking-modernization.jpg",
       "link": "#",
       "featured": true,
       "technologies": [
-        ".NET 8",
+        ".NET",
         "C#",
-        "SQLite",
-        "SQL CE",
-        "Azure DevOps"
+        "SQL Server",
+        "Domain-Driven Design",
+        "NHibernate",
+        "UML"
+      ],
+      "status": "Completed",
+      "duration": "2009 - 2018"
+    },
+    {
+      "title": "Regulatory Reporting & Analytics Platform",
+      "description": "Led a team of 5 and was sole architect of the platform that replaced scattered manual reports at Postbank of Iran. It brought together data from core banking, 400+ branches, ATMs, and POS for senior management and Central Bank reporting. I later added an API for external BI tools and designed a React Native app for branch reports.",
+      "category": "fintech",
+      "image": "/analytics-dashboard.jpg",
+      "link": "#",
+      "featured": true,
+      "technologies": [
+        "React.js",
+        "Node.js",
+        "SQL Server",
+        "ETL",
+        "Docker",
+        "Microservices",
+        "Regulatory Reporting"
+      ],
+      "status": "Completed",
+      "duration": "2018 - 2022"
+    },
+    {
+      "title": "GMG ColorProof: Printer Integration",
+      "description": "I designed and built the layer that connects ColorProof, GMG's proofing software, to the printer hardware over Named Pipes and sockets. Later I added direct TCP printing with live printer and ink status for third-party large-format printers, and network discovery so Mac users can find ColorProof like a normal printer.",
+      "category": "integration",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": true,
+      "technologies": [
+        "C#",
+        ".NET",
+        "Named Pipes",
+        "TCP Sockets",
+        "Printer Protocols"
       ],
       "status": "Active",
       "duration": "2022 - Present"
     },
     {
-      "title": "OSS Licence Compliance Automation",
-      "description": "Designed and built a tool on my own that checks open-source licences for 3 applications and all their transitive dependencies (57+ NuGet packages in the main app). It checks each package against the approved licence policy, generates the copyright notices, acknowledgement file, and SBOM, and runs in the CI pipeline so an unreviewed package cannot ship. Manual legal review is no longer needed.",
-      "category": "cloud",
+      "title": "Open-Source License Compliance Tool",
+      "description": "Designed and built a tool on my own that checks the open-source licenses of 3 applications, the largest with 57+ NuGet packages. It runs in the CI pipeline, creates the notices and an SBOM, and stops any package that has not been reviewed.",
+      "category": "enterprise",
       "image": "/cloud-migration.jpg",
       "link": "#",
       "featured": true,
       "technologies": [
-        "Node.js",
         "CI/CD",
         "Azure DevOps",
         "SBOM",
+        "NuGet",
         "Dependency Analysis"
       ],
       "status": "Completed",
       "duration": "2023"
     },
     {
+      "title": "Chakavak National Cheque-Clearing Backbone",
+      "description": "Designed the IBM MQ messaging layer for PBI's part of Chakavak, the national cheque-clearing system. Messages are processed asynchronously across distributed nodes and survive node failures, within the Central Bank's SLAs.",
+      "category": "fintech",
+      "image": "/chakavak-system.jpg",
+      "link": "#",
+      "featured": true,
+      "technologies": [
+        "IBM MQ",
+        "Event-Driven Architecture",
+        "Distributed Messaging",
+        "Fault Tolerance",
+        "Async Processing"
+      ],
+      "status": "Completed",
+      "duration": "2009 - 2018"
+    },
+    {
       "title": "MCP Server for AI-Assisted Development",
-      "description": "Built and maintain an MCP (Model Context Protocol) server in Python that gives LLM tools search over a RAG index of the codebase. Engineers use it to find their way around the legacy code, and it has made onboarding new people to the platform much faster.",
+      "description": "Built an MCP (Model Context Protocol) server in Python with a RAG index of GMG's codebase, so AI assistants can search the product code and answer developers' questions about it.",
       "category": "ai",
       "image": "/mcp-server.jpg",
       "link": "#",
@@ -72,6 +104,107 @@
       ],
       "status": "Active",
       "duration": "2024 - Present"
+    },
+    {
+      "title": "Large PDF Processing in ColorProof",
+      "description": "Customers reported PDFs that took over an hour to open or did not open at all. I traced it to thousands of color spaces being read recursively and reworked how the PDF is read. The same files now open in under a minute.",
+      "category": "enterprise",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": false,
+      "technologies": [
+        "C#",
+        ".NET",
+        "PDF Internals",
+        "Performance"
+      ],
+      "status": "Completed"
+    },
+    {
+      "title": "Shetab National Card Network Integration",
+      "description": "Led R&D and design for PBI's integration with Shetab, Iran's national card network. Built high-availability Java services that process national card payments in real time.",
+      "category": "fintech",
+      "image": "/shetab-banking.jpg",
+      "link": "#",
+      "featured": false,
+      "technologies": [
+        "Java",
+        "Distributed Systems",
+        "High Availability",
+        "Real-Time Processing",
+        "National Payments"
+      ],
+      "status": "Completed",
+      "duration": "2009 - 2018"
+    },
+    {
+      "title": ".NET 8 and .NET 10 Upgrades",
+      "description": "Part of the team that moved GMG's desktop software from .NET Framework to .NET 8 and later to .NET 10. I handled some parts of the .NET 10 upgrade on my own.",
+      "category": "enterprise",
+      "image": "/core-banking-modernization.jpg",
+      "link": "#",
+      "featured": false,
+      "technologies": [
+        ".NET 10",
+        ".NET 8",
+        ".NET Framework",
+        "C#"
+      ],
+      "status": "Completed",
+      "duration": "2022 - Present"
+    },
+    {
+      "title": "Serverless Features on AWS",
+      "description": "My first 5 months at GMG were in the cloud team, developing serverless features and a TypeScript front end for a multi-tenant platform.",
+      "category": "cloud",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": false,
+      "technologies": [
+        "AWS Lambda",
+        "DynamoDB",
+        "S3",
+        "SQS / SNS",
+        "AppSync",
+        "CDK",
+        "TypeScript"
+      ],
+      "status": "Completed",
+      "duration": "2022"
+    },
+    {
+      "title": "HRpc",
+      "description": "Open-source .NET library for sending events over TCP and Named Pipes. Works with .NET Framework 4.8, .NET 8, and .NET 10, and is published on NuGet.",
+      "category": "integration",
+      "image": "/api-gateway.jpg",
+      "link": "https://www.nuget.org/packages/HRpc",
+      "featured": false,
+      "github": "https://github.com/hamedafzali/HRpc",
+      "technologies": [
+        "C#",
+        ".NET",
+        "Named Pipes",
+        "TCP"
+      ],
+      "status": "Active",
+      "duration": "2025 - Present"
+    },
+    {
+      "title": "PixelWizards Connect",
+      "description": "A remote-assistance tool you can host yourself, where nobody can connect without the other person's consent. Go signaling server, Avalonia desktop app for Windows, macOS, and Linux, and WebRTC. Still in development.",
+      "category": "integration",
+      "image": "/api-gateway.jpg",
+      "link": "#",
+      "featured": false,
+      "github": "https://github.com/hamedafzali/PixelWizardsConnect",
+      "technologies": [
+        "Go",
+        ".NET",
+        "Avalonia",
+        "WebRTC"
+      ],
+      "status": "In development",
+      "duration": "2026"
     },
     {
       "title": "Ask-about-me Chat Assistant",
@@ -93,7 +226,7 @@
     },
     {
       "title": "ProductChat: RAG Product Recommendations",
-      "description": "A RAG-based product recommendation assistant. It imports and indexes product catalogues from JSON, CSV, or a database into a vector store, and answers shoppers' questions with recommendations retrieved from it. Includes an admin area for tuning retrieval settings, a test chat UI, and a REST API so other frontends can use it.",
+      "description": "A RAG-based product recommendation assistant. It imports and indexes product catalogs from JSON, CSV, or a database into a vector store, and answers shoppers' questions with recommendations retrieved from it. Includes an admin area for tuning retrieval settings, a test chat UI, and a REST API so other frontends can use it.",
       "category": "ai",
       "image": "/api-gateway.jpg",
       "link": "#",
@@ -112,27 +245,8 @@
       "duration": "2026"
     },
     {
-      "title": "Enterprise Analytics & Regulatory Reporting Platform",
-      "description": "Sole architect and technical lead of a BI and regulatory reporting platform (React.js, Node.js, Docker, microservices) that brought together transaction data from Postbank of Iran's core banking system, 400+ branches, ATMs, and POS network. I added an API layer for external BI tools and a React Native app for branch-level reports. Senior management used it daily, and its reports went directly to the Central Bank.",
-      "category": "fintech",
-      "image": "/analytics-dashboard.jpg",
-      "link": "#",
-      "featured": true,
-      "technologies": [
-        "React.js",
-        "Node.js",
-        "SQL Server",
-        "ETL",
-        "Docker",
-        "Microservices",
-        "Regulatory Reporting"
-      ],
-      "status": "Completed",
-      "duration": "2018 - 2022"
-    },
-    {
       "title": "Banking ETL & Regulatory Data Pipelines",
-      "description": "Designed Node.js and SQL Server ETL pipelines that processed high volumes of transaction data from several banking systems at PBI. Mistakes in Central Bank submissions had legal and financial consequences, so the pipelines enforced strict validation rules.",
+      "description": "Designed the Node.js and SQL Server ETL pipelines behind the regulatory reports at PBI. Wrong numbers had legal and financial consequences for the bank, so the validation rules were strict.",
       "category": "fintech",
       "image": "/budget-reporting.jpg",
       "link": "#",
@@ -150,7 +264,7 @@
     },
     {
       "title": "Amitis Hamta FinTech Platform",
-      "description": "Freelance architecture consultant for Amitis Hamta Co. alongside my full-time role. Advised on the full-stack architecture and built a secure payment panel integration, covering API design and payment flows.",
+      "description": "Freelance architecture consultant for Amitis Hamta Co. alongside my full-time role. Advised on full-stack architecture and payment-panel integration for fintech platforms.",
       "category": "fintech",
       "image": "/payment-panel.jpg",
       "link": "#",
@@ -199,58 +313,6 @@
       "duration": "2007 - 2010"
     },
     {
-      "title": "Shetab National Card Network Integration",
-      "description": "Led R&D and design for PBI's integration with Shetab, Iran's national card network. Built high-availability Java services that process national card payments in real time.",
-      "category": "fintech",
-      "image": "/shetab-banking.jpg",
-      "link": "#",
-      "featured": true,
-      "technologies": [
-        "Java",
-        "Distributed Systems",
-        "High Availability",
-        "Real-Time Processing",
-        "National Payments"
-      ],
-      "status": "Completed",
-      "duration": "2009 - 2018"
-    },
-    {
-      "title": "Chakavak National Cheque-Clearing Backbone",
-      "description": "Designed the IBM MQ messaging layer for PBI's part of Chakavak, the national cheque-clearing system. Messages are processed asynchronously across distributed nodes and survive node failures, within the Central Bank's SLAs.",
-      "category": "fintech",
-      "image": "/chakavak-system.jpg",
-      "link": "#",
-      "featured": true,
-      "technologies": [
-        "IBM MQ",
-        "Event-Driven Architecture",
-        "Distributed Messaging",
-        "Fault Tolerance",
-        "Async Processing"
-      ],
-      "status": "Completed",
-      "duration": "2009 - 2018"
-    },
-    {
-      "title": "Core Banking Platform",
-      "description": "Designed and delivered a full core banking platform in .NET and C#, covering Accounting, Treasury, HR, Branch Operations, and Supervisor workflows. It ran on a 15-node SQL Server cluster and served 15,000 concurrent users with ACID transactional isolation.",
-      "category": "enterprise",
-      "image": "/core-banking-modernization.jpg",
-      "link": "#",
-      "featured": true,
-      "technologies": [
-        ".NET",
-        "C#",
-        "SQL Server",
-        "NHibernate",
-        "Distributed Database",
-        "ACID Transactions"
-      ],
-      "status": "Completed",
-      "duration": "2009 - 2018"
-    },
-    {
       "title": "Human Resources & Payroll Systems",
       "description": "Two in-house systems for Postbank of Iran's own staff, separate from the HR module of the core banking platform. I designed them with UML and built them in VB.NET and SQL Server: first the Human Resource Management System (2010 - 2014), then the Payroll System on top of it (2014 - 2017).",
       "category": "enterprise",
@@ -269,7 +331,7 @@
     },
     {
       "title": "POS Terminal & ATM Integration Software",
-      "description": "Developed C++ POS terminal software that talks to the hardware at protocol level, plus ATM and card-processing modules with real-time authorisation and settlement at PBI.",
+      "description": "Developed C++ POS terminal software that talks to the hardware at protocol level, plus ATM and card-processing modules with real-time authorization and settlement at PBI.",
       "category": "integration",
       "image": "/pos-management.jpg",
       "link": "#",

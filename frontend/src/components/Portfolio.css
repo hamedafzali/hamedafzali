@@ -20,7 +20,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 16px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -141,6 +141,7 @@
 
 .project-more {
   align-self: flex-start;
+  min-height: 44px;
   padding: 4px 0;
   border: none;
   background: none;
@@ -214,7 +215,7 @@
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;
-    margin: 0 -20px;
+    margin: var(--space-4) -20px 0;
     padding: 0 20px 4px;
     scrollbar-width: none;
   }

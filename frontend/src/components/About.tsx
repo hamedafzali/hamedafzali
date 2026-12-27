@@ -118,7 +118,27 @@ const About: React.FC = () => {
                 ))}
               </ol>
             )}
+          </div>
 
+          {fullCode && (
+            <div className="about-editor" aria-hidden="true">
+              <div className="about-editor-bar">
+                <WindowControls />
+                <span className="about-editor-title">how-i-work.ts</span>
+              </div>
+              <pre className="about-editor-code">
+                <code className="about-editor-ghost">{fullCode}</code>
+                <code className="about-editor-typed">
+                  {typedCode}
+                  <span className="about-editor-cursor" />
+                </code>
+              </pre>
+            </div>
+          )}
+        </div>
+
+        {(advisory.length > 0 || credentials.length > 0) && (
+          <div className="about-extras">
             {advisory.length > 0 && (
               <div className="about-credentials">
                 <h3 className="about-block-title">Freelance & consulting</h3>
@@ -153,23 +173,7 @@ const About: React.FC = () => {
               </div>
             )}
           </div>
-
-          {fullCode && (
-            <div className="about-editor" aria-hidden="true">
-              <div className="about-editor-bar">
-                <WindowControls />
-                <span className="about-editor-title">how-i-work.ts</span>
-              </div>
-              <pre className="about-editor-code">
-                <code className="about-editor-ghost">{fullCode}</code>
-                <code className="about-editor-typed">
-                  {typedCode}
-                  <span className="about-editor-cursor" />
-                </code>
-              </pre>
-            </div>
-          )}
-        </div>
+        )}
 
         {highlights.length > 0 && (
           <div className="about-block">

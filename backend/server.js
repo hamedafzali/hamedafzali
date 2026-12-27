@@ -369,6 +369,14 @@ const profileSchema = new mongoose.Schema({
 
 const Profile = mongoose.model("Profile", profileSchema, "profile");
 
+// Apps and packages for /apps. data/apps.json defines the shape.
+const appSchema = new mongoose.Schema(
+  { id: { type: String, required: true }, order: Number },
+  { strict: false },
+);
+
+const AppEntry = mongoose.model("App", appSchema, "apps");
+
 const escapeHtml = (value = "") =>
   String(value)
     .replace(/&/g, "&amp;")
@@ -416,7 +424,7 @@ const buildStructuredData = (profile, footer, skills) =>
     ],
   });
 
-const renderIndexHtml = async (nonce) => {
+const renderIndexHtml = async (nonce, requestPath) => {
   const indexPath = path.join(frontendBuildPath, "index.html");
   const html = await fs.promises.readFile(indexPath, "utf8");
   const [profile, footer, skills] = await Promise.all([
@@ -429,13 +437,23 @@ const renderIndexHtml = async (nonce) => {
     return html;
   }
 
-  const title = `${profile.name} | ${profile.headline}`;
-  const description = profile.summary;
-  const canonical = profile.siteUrl;
+  const isApps = requestPath.replace(/\/+$/, "") === "/apps";
+  const title = isApps
+    ? `Apps & packages | ${profile.name}`
+    : `${profile.name} | ${profile.headline}`;
+  const description = isApps
+    ? `Apps and packages by ${profile.name}: an Android training tracker, open-source libraries for .NET and React, and projects in development.`
+    : profile.summary;
+  const canonical = isApps
+    ? `${profile.siteUrl.replace(/\/+$/, "")}/apps`
+    : profile.siteUrl;
   const structuredData = buildStructuredData(profile, footer, skills);
   const nonceAttr = nonce ? ` nonce="${nonce}"` : "";
 
   return html
+    // The static tags from public/index.html are replaced by the ones below.
+    .replace(/\s*<link\s[^>]*rel="canonical"[^>]*>/gi, "")
+    .replace(/\s*<meta\s[^>]*(?:property="og:|name="twitter:)[^>]*>/gi, "")
     .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
     .replace(
       /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
@@ -633,6 +651,17 @@ app.get("/api/profile", async (req, res) => {
   }
 });
 
+app.get("/api/apps", async (req, res) => {
+  try {
+    const apps = await AppEntry.find({}, { _id: 0, order: 0, createdAt: 0 })
+      .sort({ order: 1 })
+      .lean();
+    res.json(apps);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 registerChatRoutes(app, { Profile, Skill, Project });
 registerAnalyticsRoutes(app, { requireAdmin });
 
@@ -666,6 +695,11 @@ app.get("/sitemap.xml", async (req, res) => {
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>${escapeHtml(siteUrl.replace(/\/+$/, ""))}/apps</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>`);
   } catch (error) {
     res.status(500).type("application/xml").send("");
@@ -684,7 +718,7 @@ app.get("*", async (req, res) => {
     res.setHeader("Content-Security-Policy", buildCsp(nonce));
     // The private stats page must never show up in search results.
     if (req.path.startsWith("/stats")) res.setHeader("X-Robots-Tag", "noindex, nofollow");
-    const html = await renderIndexHtml(nonce);
+    const html = await renderIndexHtml(nonce, req.path);
     res.send(html);
   } catch (error) {
     console.error("Error rendering index.html:", error);

@@ -4,8 +4,9 @@ import { usePortfolioData } from "../context/PortfolioData";
 
 // Section links are static so the menu never depends on an API response.
 const NAV_ITEMS = [
-  { id: "about", label: "about" },
   { id: "portfolio", label: "work" },
+  { id: "about", label: "about" },
+  { id: "apps", label: "apps" },
   { id: "contact", label: "contact" },
 ];
 
@@ -13,6 +14,7 @@ export const CV_URL = "/Hamed_Afzali_CV.pdf";
 
 const Navigation: React.FC = () => {
   const { profile } = usePortfolioData();
+  const onApps = window.location.pathname.replace(/\/+$/, "") === "/apps";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -63,7 +65,7 @@ const Navigation: React.FC = () => {
     >
       <div className="nav-container">
         <div className="nav-header">
-          <a href="#main-content" className="nav-brand" onClick={closeMenu}>
+          <a href={onApps ? "/" : "#main-content"} className="nav-brand" onClick={closeMenu}>
             <span className="brand-icon" aria-hidden="true">
               {"</>"}
             </span>
@@ -75,21 +77,25 @@ const Navigation: React.FC = () => {
             className={`nav-menu ${isMobileMenuOpen ? "open" : ""}`}
           >
             <ul className="nav-links">
-              {NAV_ITEMS.map((item, index) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`nav-link ${activeId === item.id ? "active" : ""}`}
-                    aria-current={activeId === item.id ? "true" : undefined}
-                    onClick={closeMenu}
-                  >
-                    <span className="nav-index" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="nav-text">{item.label}</span>
-                  </a>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item, index) => {
+                const isPage = item.id === "apps";
+                const active = isPage ? onApps : activeId === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={isPage ? "/apps" : `${onApps ? "/" : ""}#${item.id}`}
+                      className={`nav-link ${active ? "active" : ""}`}
+                      aria-current={active ? (isPage ? "page" : "true") : undefined}
+                      onClick={closeMenu}
+                    >
+                      <span className="nav-index" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="nav-text">{item.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
             <a
               href={CV_URL}

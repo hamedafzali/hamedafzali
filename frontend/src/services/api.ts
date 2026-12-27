@@ -47,6 +47,28 @@ export interface Project {
   duration?: string;
 }
 
+export interface AppEntry {
+  id: string;
+  name: string;
+  kind: "app" | "package";
+  platform: string;
+  version: string | null;
+  released: string | null;
+  status: "available" | "in_development" | "unpublished";
+  summary: string;
+  technologies: string[];
+  license: string | null;
+  repo: string;
+  download: {
+    label: string;
+    url: string;
+    sizeMb: number;
+    releasePage: string;
+    note: string;
+  } | null;
+  install: { command: string; url: string; registry: string } | null;
+}
+
 export interface Skill {
   _id?: string;
   name: string;
@@ -75,6 +97,8 @@ export interface ProfileData {
   brand: string;
   headline: string;
   summary: string;
+  currentRole?: string;
+  proof?: { figure: string; label: string }[];
   location: string;
   contactIntro: string;
   about?: string[];
@@ -158,6 +182,14 @@ class ApiService {
       console.error("Error creating project:", error);
       throw error;
     }
+  }
+
+  static async getApps(): Promise<AppEntry[]> {
+    const response = await fetch(`${API_BASE_URL}/apps`);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.json();
   }
 
   // Skills API

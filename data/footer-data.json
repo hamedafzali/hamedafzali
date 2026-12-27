@@ -4,6 +4,7 @@
     "navigationLinks": [
       { "name": "about", "href": "#about" },
       { "name": "portfolio", "href": "#portfolio" },
+      { "name": "apps", "href": "/apps" },
       { "name": "contact", "href": "#contact" }
     ],
     "socialLinks": [

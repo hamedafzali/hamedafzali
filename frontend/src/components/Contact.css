@@ -2,7 +2,7 @@
 
 .contact {
   position: relative;
-  background: var(--bg-alt);
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -149,7 +149,7 @@ a.contact-method:hover {
 .form-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 10px;
   background: #0d131e;
   color: var(--text);
@@ -161,7 +161,8 @@ a.contact-method:hover {
 }
 
 .form-input:focus {
-  outline: none;
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(72, 198, 182, 0.18);
 }

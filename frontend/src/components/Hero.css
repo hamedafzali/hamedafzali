@@ -79,6 +79,35 @@
   line-height: 1.7;
 }
 
+.hero-proof {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 0 var(--space-5);
+  list-style: none;
+}
+
+.hero-proof li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.hero-proof-figure {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--primary-color);
+}
+
+.hero-proof-label {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -97,9 +126,9 @@
   color: var(--muted);
 }
 
-.hero-facts li + li::before {
+.hero-facts li:not(:last-child)::after {
   content: "·";
-  margin-right: 12px;
+  margin-left: 12px;
   color: var(--primary-color);
 }
 
@@ -308,5 +337,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Keep "13 years" on one line next to the other figures on phones. */
+@media (max-width: 480px) {
+  .hero {
+    padding-top: 108px;
+  }
+
+  .hero-proof-figure {
+    font-size: 1.15rem;
+    white-space: nowrap;
   }
 }

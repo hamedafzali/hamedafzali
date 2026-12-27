@@ -56,6 +56,16 @@ async function seedContent(db) {
       ? [{ codeLines: codeDisplay.codeLines, createdAt: now }]
       : [],
   );
+  // Optional: a missing or broken apps.json only skips this collection.
+  let apps;
+  try {
+    apps = readJson("apps.json").apps || [];
+  } catch (err) {
+    console.warn("apps.json not seeded:", err.message);
+  }
+  if (apps) {
+    await seed("apps", apps.map((a, order) => ({ ...a, order, createdAt: now })));
+  }
   return counts;
 }
 

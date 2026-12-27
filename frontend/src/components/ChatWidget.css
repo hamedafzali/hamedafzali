@@ -223,6 +223,7 @@
 }
 
 .chat-suggestions button {
+  min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -252,7 +253,7 @@
   flex: 1;
   max-height: 96px;
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 10px;
   background: #111827;
   color: var(--text);
@@ -263,7 +264,8 @@
 }
 
 .chat-input textarea:focus {
-  outline: none;
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
   border-color: var(--primary-color);
 }
 
@@ -271,8 +273,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 10px;
   background: var(--primary-color);

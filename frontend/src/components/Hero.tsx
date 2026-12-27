@@ -2,12 +2,13 @@ import React from "react";
 import "./Hero.css";
 import WindowControls from "./WindowControls";
 import { openChat, usePortfolioData } from "../context/PortfolioData";
+import { CV_URL } from "./Navigation";
 
 // Shown until the profile API responds (or if it fails), so the first
 // screen is never blank.
 const FALLBACK = {
   name: "Hamed Afzali",
-  headline: "Senior Full-Stack Engineer & Technical Lead",
+  headline: "Technical Team Lead & Software Architect",
   location: "Tübingen, Germany",
   languages: [
     { name: "English", level: "C1" },
@@ -26,11 +27,7 @@ const FALLBACK = {
     },
     {
       title: "Modernization",
-      text: "Moving legacy platforms to modern stacks in small, safe steps, like .NET Framework to .NET 8.",
-    },
-    {
-      title: "Security & identity",
-      text: "OAuth2, JWT, and fine-grained multi-tenant authorization.",
+      text: "Moving legacy platforms to modern stacks in small, safe steps.",
     },
   ],
 };
@@ -70,6 +67,16 @@ const Hero: React.FC = () => {
               <span className="hero-role">{headline}</span>
             </h1>
             <p className="hero-lede">{summary}</p>
+            {!!profile?.proof?.length && (
+              <ul className="hero-proof">
+                {profile.proof.map((item) => (
+                  <li key={item.label}>
+                    <span className="hero-proof-figure">{item.figure}</span>
+                    <span className="hero-proof-label">{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="hero-cta">
               <a href="#portfolio" className="action-btn primary">
                 View selected work
@@ -79,8 +86,12 @@ const Hero: React.FC = () => {
                   Ask the AI about my work
                 </button>
               )}
+              <a href={CV_URL} className="action-btn secondary" download>
+                Download CV
+              </a>
             </div>
             <ul className="hero-facts">
+              {profile?.currentRole && <li>{profile.currentRole}</li>}
               <li>{location}</li>
               {languages.map((language) => (
                 <li key={language}>{language}</li>

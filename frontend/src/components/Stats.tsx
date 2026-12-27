@@ -17,6 +17,7 @@ interface Totals {
   questions: number;
   contacts: number;
   cv: number;
+  downloads: number;
 }
 
 interface Report {
@@ -299,6 +300,7 @@ const Stats: React.FC = () => {
             </Tile>
             <Tile label="Contact messages" value={fmt(t.contacts)} />
             <Tile label="CV downloads" value={fmt(t.cv)} />
+            <Tile label="App download clicks" value={fmt(t.downloads)} />
           </div>
 
           <section className="stats-card">

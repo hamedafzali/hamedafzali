@@ -14,7 +14,7 @@ const mongoose = require("mongoose");
 const COLLECTION = "analytics_days";
 const TZ = "Europe/Berlin";
 const SECTIONS = new Set(["about", "portfolio", "contact"]);
-const CLIENT_EVENTS = new Set(["cv", "chat_open"]);
+const CLIENT_EVENTS = new Set(["cv", "chat_open", "app_download"]);
 const DURATIONS = [
   [10, "under 10s"],
   [30, "10-30s"],
@@ -174,6 +174,7 @@ const totals = (docs) => {
     questions: events.chat_question || 0,
     contacts: events.contact_sent || 0,
     cv: events.cv || 0,
+    downloads: events.app_download || 0,
   };
 };
 

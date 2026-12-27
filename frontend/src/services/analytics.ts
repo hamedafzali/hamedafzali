@@ -2,10 +2,12 @@
 // identifies a visitor: no cookies, no storage, no IDs, no fingerprinting.
 // The server only adds them to daily totals (see backend/analytics.js).
 
+type EventName = "cv" | "chat_open" | "app_download";
+
 type Payload =
   | { type: "view"; landing: boolean; ref?: string; utm?: string; lang?: string }
   | { type: "section"; name: string }
-  | { type: "event"; name: "cv" | "chat_open" }
+  | { type: "event"; name: EventName }
   | { type: "time"; s: number };
 
 const ENDPOINT = "/api/a";
@@ -20,7 +22,7 @@ const send = (payload: Payload) => {
   fetch(ENDPOINT, { method: "POST", body, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(() => {});
 };
 
-export const trackEvent = (name: "cv" | "chat_open") => send({ type: "event", name });
+export const trackEvent = (name: EventName) => send({ type: "event", name });
 
 let started = false;
 
@@ -74,10 +76,11 @@ export function startAnalytics() {
     watch();
   }
 
-  // CV downloads, wherever the link is.
+  // CV and app downloads, wherever the link is.
   document.addEventListener("click", (e) => {
     const link = (e.target as Element | null)?.closest?.("a[href$='.pdf']");
     if (link) trackEvent("cv");
+    if ((e.target as Element | null)?.closest?.("a[data-app-download]")) trackEvent("app_download");
   });
 
   // Time the page was actually visible, sent once when the visitor leaves.

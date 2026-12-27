@@ -66,7 +66,7 @@ const Portfolio: React.FC = () => {
           </h2>
           <p className="section-subtitle">
             Systems I designed, led, or built, from national payment
-            networks to multi-tenant SaaS.
+            networks to printer hardware.
           </p>
 
           <div className="filter-tabs" role="group" aria-label="Filter projects">

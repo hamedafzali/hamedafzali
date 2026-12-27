@@ -1,0 +1,145 @@
+{
+  "apps": [
+    {
+      "id": "trainova",
+      "name": "Trainova",
+      "kind": "app",
+      "platform": "Android",
+      "version": "1.0.0",
+      "released": "2026-11-01",
+      "status": "available",
+      "summary": "Strength-training tracker for Android. Log a set in two taps and get coach answers in plain words.",
+      "technologies": [],
+      "license": null,
+      "repo": "https://github.com/hamedafzali/Trainova",
+      "download": {
+        "label": "Download APK",
+        "url": "https://github.com/hamedafzali/Trainova/releases/download/android-v1.0.0/trainova.apk",
+        "sizeMb": 106,
+        "releasePage": "https://github.com/hamedafzali/Trainova/releases/tag/android-v1.0.0",
+        "note": "Android asks once to allow installs from your browser."
+      },
+      "install": null
+    },
+    {
+      "id": "hrpc",
+      "name": "HRpc",
+      "kind": "package",
+      "platform": "NuGet",
+      "version": "1.4.2",
+      "released": null,
+      "status": "available",
+      "summary": ".NET event messaging over TCP and Named Pipes, for .NET Framework 4.8, .NET 8 and .NET 10.",
+      "technologies": [
+        ".NET",
+        "TCP",
+        "Named Pipes"
+      ],
+      "license": "MIT",
+      "repo": "https://github.com/hamedafzali/HRpc",
+      "download": null,
+      "install": {
+        "command": "dotnet add package HRpc",
+        "url": "https://www.nuget.org/packages/HRpc",
+        "registry": "NuGet"
+      }
+    },
+    {
+      "id": "pixelwizards-components",
+      "name": "pixelwizards-components",
+      "kind": "package",
+      "platform": "npm",
+      "version": "1.4.0",
+      "released": null,
+      "status": "available",
+      "summary": "React and TypeScript component library with four themes and charts.",
+      "technologies": [
+        "React",
+        "TypeScript"
+      ],
+      "license": "MIT",
+      "repo": "https://github.com/hamedafzali/PixelWizardsComponent",
+      "download": null,
+      "install": {
+        "command": "npm install pixelwizards-components",
+        "url": "https://www.npmjs.com/package/pixelwizards-components",
+        "registry": "npm"
+      }
+    },
+    {
+      "id": "pixelwizards-gym-motion",
+      "name": "pixelwizards-gym-motion",
+      "kind": "package",
+      "platform": "npm",
+      "version": "0.1.0",
+      "released": null,
+      "status": "available",
+      "summary": "3D animations for 114 exercises, built from plain data. three.js and React are optional.",
+      "technologies": [
+        "three.js",
+        "React"
+      ],
+      "license": "MIT",
+      "repo": "https://github.com/hamedafzali/PixelWizardsGymMotion",
+      "download": null,
+      "install": {
+        "command": "npm install pixelwizards-gym-motion",
+        "url": "https://www.npmjs.com/package/pixelwizards-gym-motion",
+        "registry": "npm"
+      }
+    },
+    {
+      "id": "pixel-wizards-charachters",
+      "name": "pixel-wizards-charachters",
+      "kind": "package",
+      "platform": "npm",
+      "version": "1.7.0",
+      "released": null,
+      "status": "available",
+      "summary": "Animated children's characters with emotions and lip-sync in Persian and English.",
+      "technologies": [],
+      "license": "MIT",
+      "repo": "https://github.com/hamedafzali/PixelWizardsCharachters",
+      "download": null,
+      "install": {
+        "command": "npm install pixel-wizards-charachters",
+        "url": "https://www.npmjs.com/package/pixel-wizards-charachters",
+        "registry": "npm"
+      }
+    },
+    {
+      "id": "pixelwizards-connect",
+      "name": "PixelWizards Connect",
+      "kind": "app",
+      "platform": "Windows, macOS, Linux",
+      "version": null,
+      "released": null,
+      "status": "in_development",
+      "summary": "Self-hostable remote assistance that asks for consent first, with a desktop client and a browser viewer.",
+      "technologies": [
+        "Go",
+        "Avalonia",
+        "WebRTC"
+      ],
+      "license": null,
+      "repo": "https://github.com/hamedafzali/PixelWizardsConnect",
+      "download": null,
+      "install": null
+    },
+    {
+      "id": "koodakbook",
+      "name": "KoodakBook",
+      "kind": "app",
+      "platform": "Android",
+      "version": null,
+      "released": null,
+      "status": "unpublished",
+      "summary": "Helps Persian-speaking children abroad learn Persian through stories and play. An Android build exists but is not published.",
+      "technologies": [],
+      "license": null,
+      "repo": "https://github.com/hamedafzali/KoodakBook",
+      "download": null,
+      "install": null
+    }
+  ]
+}

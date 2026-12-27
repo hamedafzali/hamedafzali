@@ -4,22 +4,22 @@
     "brand": "hamed afzali",
     "siteUrl": "https://afzali.eu.cc",
     "image": "https://afzali.eu.cc/hamed-afzali.jpg",
-    "headline": "Senior Full-Stack Engineer & Technical Lead",
-    "summary": "20+ years building banking, payment, and SaaS platforms, from national payment networks to multi-tenant products. I make architecture decisions, have led the teams that build them, and still write production code.",
+    "headline": "Technical Team Lead & Software Architect",
+    "summary": "I led engineering teams at a bank for 13 years: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
     "location": "Tübingen, Germany",
     "contactIntro": "Have an interesting architecture problem, a platform to modernize, or just want to talk engineering? Send a message or reach out directly.",
     "yearsExperience": "20+",
     "roles": [
-      "Senior Full-Stack Engineer",
-      "Technical Lead",
+      "Technical Team Lead",
       "Software Architect",
+      "Senior Full-Stack Engineer",
       "AI-Assisted Engineering"
     ],
     "specializations": [
       "Software Architecture",
-      "Distributed Systems",
-      "Platform Modernization",
       "Technical Leadership",
+      "Distributed Systems",
+      "System Integration",
       "AI-Assisted Engineering"
     ],
     "contactMethods": [
@@ -50,34 +50,34 @@
     ],
     "careerHighlights": [
       {
-        "title": "15,000",
-        "description": "concurrent users on the core banking platform I designed"
-      },
-      {
-        "title": "400+",
-        "description": "branches reporting through the analytics platform I architected"
-      },
-      {
-        "title": "9 years",
-        "description": "leading a cross-functional team of eight engineers"
-      },
-      {
         "title": "2",
         "description": "national payment systems integrated: the Shetab card network and Chakavak cheque clearing"
       },
       {
-        "title": "57+",
-        "description": "open-source packages checked against licence policy on every CI build"
+        "title": "15",
+        "description": "nodes in the SQL Server cluster behind the core banking platform"
       },
       {
         "title": "5",
         "description": "core banking modules designed: Accounting, Treasury, HR, Branch Operations, and Supervisor"
+      },
+      {
+        "title": "< 1 min",
+        "description": "to open complex customer PDFs that used to take over an hour or fail"
+      },
+      {
+        "title": "57+",
+        "description": "NuGet packages in our main application, checked against the license policy in CI"
+      },
+      {
+        "title": "4",
+        "description": "open-source packages published on NuGet and npm"
       }
     ],
     "about": [
-      "I started writing software professionally in Tehran in 2006 and from 2007 spent fifteen years at Postbank of Iran, growing from developer to the person who decided how the bank's systems were built. In banking a wrong number or a late report has real consequences, so I learned to be careful: test it properly, write the decision down, and keep production running.",
-      "Nine of those years I led a team of eight engineers. That taught me that most delivery problems are communication problems, so I try to make the reasoning behind technical choices clear and to use code reviews to teach, not to gatekeep.",
-      "Since 2022 I've been at GMG in Tübingen, working hands-on across a multi-tenant SaaS platform for print hardware, from the backend and security to the printers themselves. Lately a lot of my energy goes into AI-assisted engineering: tools that help developers understand a large codebase faster."
+      "I started writing software professionally in Tehran in 2006 and joined Postbank of Iran a year later. From 2009 to 2022 I was team lead and technical lead there, first in core banking with eight engineers, then in analytics with a team of five.",
+      "My job was to sit down with the business departments, understand what they needed, design the solution, and get it built with my team. I also planned the sprints, reviewed code, mentored developers, and did the performance reviews. In banking a wrong number or a late report has real consequences, so I learned to test properly, write decisions down, and keep production running.",
+      "Since 2022 I have been at GMG in Tübingen. After a few months in the cloud team I moved to ColorProof, proofing software for professional printing, where I work on printer communication, PDF processing, and features I design on my own and agree with the team. I also built an AI tool that helps developers find their way around a large codebase."
     ],
     "timeline": [
       {
@@ -87,12 +87,12 @@
       },
       {
         "period": "2018 - 2022",
-        "role": "Technical Lead, Analytics Platform",
+        "role": "Team Lead & Technical Lead, Analytics Platform",
         "org": "Postbank of Iran"
       },
       {
         "period": "2009 - 2018",
-        "role": "Technical Lead, Core Banking R&D",
+        "role": "Team Lead & Technical Lead, Core Banking R&D",
         "org": "Postbank of Iran"
       },
       {
@@ -115,7 +115,7 @@
       {
         "period": "2010 - 2017",
         "role": "Core Banking Consultant",
-        "org": "Tejarat Bank and the Kosar, Arman, and Javanan-Khayer financial institutes, freelance alongside my role at Postbank of Iran"
+        "org": "Tejarat Bank and the Kosar, Arman, and Javanan-Khayer financial institutions, freelance alongside my role at Postbank of Iran"
       },
       {
         "period": "2007 - 2010",
@@ -125,20 +125,20 @@
     ],
     "pillars": [
       {
-        "title": "Platform architecture",
-        "text": "Distributed, high-availability systems for banking, payments, and multi-tenant SaaS."
+        "title": "Team leadership",
+        "text": "13 years of planning delivery, assigning work, reviewing code, and mentoring developers in banking."
       },
       {
-        "title": "Technical leadership",
-        "text": "Delivery planning, code quality, and mentoring engineers through complex work."
+        "title": "Software architecture",
+        "text": "From the first talk with the business to a design the team can build and run in production."
       },
       {
-        "title": "Modernization",
-        "text": "Moving legacy platforms to modern stacks in small, safe steps, like .NET Framework to .NET 8."
+        "title": "System integration",
+        "text": "National payment networks, message queues, and printer hardware connected to the software that depends on them."
       },
       {
-        "title": "Security & identity",
-        "text": "OAuth2, JWT, and fine-grained multi-tenant authorization."
+        "title": "AI-assisted engineering",
+        "text": "Tools that let AI assistants search and explain a large product codebase to developers."
       }
     ],
     "languages": [
@@ -148,7 +148,7 @@
       },
       {
         "name": "German",
-        "level": "B1, working towards B2"
+        "level": "B1 (telc), working towards B2"
       },
       {
         "name": "Persian",
@@ -165,27 +165,53 @@
       {
         "title": "IBM RAG and Agentic AI Professional Certificate",
         "issuer": "IBM via Coursera",
-        "kind": "certificate"
-      },
-      {
-        "title": "Cloud & DevOps Engineering",
-        "issuer": "AWS, Docker, Kubernetes, CI/CD, Jenkins, CloudFormation",
-        "kind": "certificate"
-      },
-      {
-        "title": "Cybersecurity Essentials (LFC108)",
-        "issuer": "Linux Foundation",
-        "kind": "certificate"
-      },
-      {
-        "title": "Open Source Licensing: Compliance Management",
-        "issuer": "Linux Foundation",
+        "year": "2026",
         "kind": "certificate"
       },
       {
         "title": "Architecting Solutions on AWS",
-        "issuer": "AWS Training via Coursera",
+        "issuer": "AWS via Coursera",
+        "year": "2026",
         "kind": "course"
+      },
+      {
+        "title": "Docker and Jenkins",
+        "issuer": "Packt and Coursera",
+        "year": "2026",
+        "kind": "course"
+      },
+      {
+        "title": "Cybersecurity Essentials (LFC108)",
+        "issuer": "Linux Foundation",
+        "year": "2026",
+        "kind": "certificate"
+      },
+      {
+        "title": "Open Source Licensing",
+        "issuer": "Linux Foundation",
+        "year": "2026",
+        "kind": "certificate"
+      },
+      {
+        "title": "German B1",
+        "issuer": "telc",
+        "year": "2026",
+        "kind": "certificate"
+      }
+    ],
+    "currentRole": "Now: Senior Full-Stack Engineer at GMG",
+    "proof": [
+      {
+        "figure": "13 years",
+        "label": "leading engineering teams"
+      },
+      {
+        "figure": "15,000",
+        "label": "concurrent users on a platform I designed"
+      },
+      {
+        "figure": "400+",
+        "label": "bank branches on one reporting platform"
       }
     ]
   }
