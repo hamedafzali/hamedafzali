@@ -184,7 +184,7 @@
       "name": "AWS",
       "level": 70,
       "category": "cloud",
-      "description": "Lambda, DynamoDB, S3, SQS/SNS, AppSync, and CDK during 5 months in GMG's cloud team."
+      "description": "Lambda, DynamoDB, S3, SQS/SNS, AppSync, and CDK, used for a multi-tenant cloud platform at GMG."
     },
     {
       "name": "Cypress",

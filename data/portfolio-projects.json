@@ -202,7 +202,7 @@
     },
     {
       "title": "Serverless Features on AWS",
-      "description": "My first 5 months at GMG were in the cloud team, developing serverless features and a TypeScript front end for a multi-tenant platform.",
+      "description": "Serverless features and a TypeScript front end for a multi-tenant cloud platform at GMG.",
       "category": "cloud",
       "image": "/api-gateway.jpg",
       "link": "#",
