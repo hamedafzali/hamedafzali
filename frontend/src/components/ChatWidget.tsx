@@ -480,6 +480,7 @@ const ChatWidget: React.FC = () => {
   const launchFrom = useRef<DOMRect | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout>>();
   const mobile = useMedia("(max-width: 640px)");
+  const compactFab = useMedia("(max-width: 1480px)");
   const keyboard = useKeyboardInset(open);
   // Android may resize the page for the keyboard instead, so a focused
   // input on a touch screen counts as the keyboard being up as well.
@@ -503,7 +504,7 @@ const ChatWidget: React.FC = () => {
       setOpen(false);
       return;
     }
-    const size = window.matchMedia("(max-width: 640px)").matches ? FAB_ROBOT.mobile : FAB_ROBOT.desktop;
+    const size = window.matchMedia("(max-width: 1480px)").matches ? FAB_ROBOT.mobile : FAB_ROBOT.desktop;
     setLeaveTo((current) => {
       if (current) return current;
       closeTimer.current = setTimeout(() => {
@@ -668,7 +669,7 @@ const ChatWidget: React.FC = () => {
         {open ? (
           !leaveTo && <span className="chat-fab-close" aria-hidden="true">×</span>
         ) : (
-          <AiRobot className="chat-fab-robot" size={mobile ? FAB_ROBOT.mobile : FAB_ROBOT.desktop} cue={WAVE} />
+          <AiRobot className="chat-fab-robot" size={compactFab ? FAB_ROBOT.mobile : FAB_ROBOT.desktop} cue={WAVE} />
         )}
         {!open && <span className="chat-fab-badge">AI</span>}
       </button>

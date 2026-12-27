@@ -650,6 +650,17 @@
   }
 }
 
+/* Below this width the large button would sit on top of the page content. */
+@media (max-width: 1480px) {
+  .chat-fab {
+    right: 12px;
+    bottom: 16px;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+  }
+}
+
 @media (max-width: 640px) {
   .chat-fab {
     right: 14px;

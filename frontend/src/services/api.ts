@@ -59,11 +59,13 @@ export interface AppEntry {
   technologies: string[];
   license: string | null;
   repo: string;
+  website: { url: string; label: string } | null;
+  image: { src: string; alt: string } | null;
   download: {
     label: string;
     url: string;
     sizeMb: number;
-    releasePage: string;
+    releasePage: string | null;
     note: string;
   } | null;
   install: { command: string; url: string; registry: string } | null;

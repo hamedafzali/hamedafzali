@@ -32,10 +32,6 @@
   list-style: none;
 }
 
-.apps-list-download {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .apps .project-card {
   min-width: 0;
 }
@@ -44,17 +40,32 @@
   margin: 0;
 }
 
-.project-card.app-download {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px 40px;
-  align-items: center;
+.app-shot {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  height: auto;
+  margin: -24px -24px 20px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 15px 15px 0 0;
 }
 
-.app-download-side {
+.app-download-foot {
   display: grid;
   gap: 12px;
-  max-width: 340px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.app-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app-download-foot .project-actions {
+  margin: 0;
+  padding-top: 4px;
 }
 
 .app-note {
@@ -149,12 +160,19 @@
 }
 
 @media (max-width: 768px) {
-  .apps-list,
-  .project-card.app-download {
+  .apps-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .app-download-side {
-    max-width: none;
+  .app-buttons .action-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* .project-card uses 20px padding on phones. */
+@media (max-width: 640px) {
+  .app-shot {
+    width: calc(100% + 40px);
+    margin: -20px -20px 20px;
   }
 }

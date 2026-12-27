@@ -442,7 +442,7 @@ const renderIndexHtml = async (nonce, requestPath) => {
     ? `Apps & packages | ${profile.name}`
     : `${profile.name} | ${profile.headline}`;
   const description = isApps
-    ? `Apps and packages by ${profile.name}: an Android training tracker, open-source libraries for .NET and React, and projects in development.`
+    ? `Apps and packages by ${profile.name}: a training tracker, a Persian learning app for children, and open-source libraries for .NET and React.`
     : profile.summary;
   const canonical = isApps
     ? `${profile.siteUrl.replace(/\/+$/, "")}/apps`

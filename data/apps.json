@@ -4,11 +4,11 @@
       "id": "trainova",
       "name": "Trainova",
       "kind": "app",
-      "platform": "Android",
+      "platform": "Android, web",
       "version": "1.0.0",
       "released": "2026-11-01",
       "status": "available",
-      "summary": "Strength-training tracker for Android. Log a set in two taps and get coach answers in plain words.",
+      "summary": "Strength-training tracker. Follow a plan, log a set in two taps, and ask the built-in coach about your own training. Works as a web app too, and you can start as a guest.",
       "technologies": [],
       "license": null,
       "repo": "https://github.com/hamedafzali/Trainova",
@@ -19,7 +19,44 @@
         "releasePage": "https://github.com/hamedafzali/Trainova/releases/tag/android-v1.0.0",
         "note": "Android asks once to allow installs from your browser."
       },
-      "install": null
+      "install": null,
+      "website": {
+        "url": "https://trainova.eu.cc/",
+        "label": "Open Trainova"
+      },
+      "image": {
+        "src": "/apps/trainova.webp",
+        "alt": "Trainova website with two phone screens: logging a leg press set and today's plan"
+      }
+    },
+    {
+      "id": "koodakbook",
+      "name": "KoodakBook",
+      "kind": "app",
+      "platform": "Android, web",
+      "version": "0.1.0",
+      "released": "2026-10-25",
+      "status": "available",
+      "summary": "Helps children of Persian-speaking families abroad learn Persian through letters, sounds, stories, and games. For ages 3 to 10, with no ads and a parent PIN. The app and website are in Persian.",
+      "technologies": [],
+      "license": null,
+      "repo": "https://github.com/hamedafzali/KoodakBook",
+      "download": {
+        "label": "Get the Android app",
+        "url": "https://koodakbook.eu.cc/app",
+        "sizeMb": 111,
+        "releasePage": null,
+        "note": "Opens the install page, with steps for Android, iPhone, and iPad."
+      },
+      "install": null,
+      "website": {
+        "url": "https://koodakbook.eu.cc/",
+        "label": "Open KoodakBook"
+      },
+      "image": {
+        "src": "/apps/koodakbook.webp",
+        "alt": "KoodakBook website in Persian with a tablet showing a letter-sound exercise"
+      }
     },
     {
       "id": "hrpc",
@@ -42,7 +79,9 @@
         "command": "dotnet add package HRpc",
         "url": "https://www.nuget.org/packages/HRpc",
         "registry": "NuGet"
-      }
+      },
+      "website": null,
+      "image": null
     },
     {
       "id": "pixelwizards-components",
@@ -64,7 +103,9 @@
         "command": "npm install pixelwizards-components",
         "url": "https://www.npmjs.com/package/pixelwizards-components",
         "registry": "npm"
-      }
+      },
+      "website": null,
+      "image": null
     },
     {
       "id": "pixelwizards-gym-motion",
@@ -86,7 +127,9 @@
         "command": "npm install pixelwizards-gym-motion",
         "url": "https://www.npmjs.com/package/pixelwizards-gym-motion",
         "registry": "npm"
-      }
+      },
+      "website": null,
+      "image": null
     },
     {
       "id": "pixel-wizards-charachters",
@@ -105,7 +148,9 @@
         "command": "npm install pixel-wizards-charachters",
         "url": "https://www.npmjs.com/package/pixel-wizards-charachters",
         "registry": "npm"
-      }
+      },
+      "website": null,
+      "image": null
     },
     {
       "id": "pixelwizards-connect",
@@ -124,22 +169,9 @@
       "license": null,
       "repo": "https://github.com/hamedafzali/PixelWizardsConnect",
       "download": null,
-      "install": null
-    },
-    {
-      "id": "koodakbook",
-      "name": "KoodakBook",
-      "kind": "app",
-      "platform": "Android",
-      "version": null,
-      "released": null,
-      "status": "unpublished",
-      "summary": "Helps Persian-speaking children abroad learn Persian through stories and play. An Android build exists but is not published.",
-      "technologies": [],
-      "license": null,
-      "repo": "https://github.com/hamedafzali/KoodakBook",
-      "download": null,
-      "install": null
+      "install": null,
+      "website": null,
+      "image": null
     }
   ]
 }

@@ -74,27 +74,36 @@ const DownloadCard: React.FC<{ app: AppEntry }> = ({ app }) => {
   const size = `${download.sizeMb} MB`;
   return (
     <li className="project-card app-download">
-      <div>
-        <Meta items={[app.platform, app.version, size, monthYear(app.released)]} />
-        <h3 className="project-title">{app.name}</h3>
-        <p className="project-description">{app.summary}</p>
-        <Tags tags={app.technologies} />
-      </div>
-      <div className="app-download-side">
-        <a
-          href={download.url}
-          className="action-btn primary"
-          aria-label={`Download ${app.name} ${app.version} APK, ${size}`}
-          data-app-download
-          {...EXTERNAL}
-        >
-          {download.label} ({size})
-        </a>
-        <p className="app-note">{download.note}</p>
-        <div className="app-links">
-          <a href={download.releasePage} className="project-link" {...EXTERNAL}>
-            Release notes and SHA-256
+      {app.image && (
+        <img className="app-shot" src={app.image.src} alt={app.image.alt} width={1120} height={511} loading="lazy" />
+      )}
+      <Meta items={[app.platform, app.version, size, monthYear(app.released)]} />
+      <h3 className="project-title">{app.name}</h3>
+      <p className="project-description">{app.summary}</p>
+      <div className="app-download-foot">
+        <div className="app-buttons">
+          {app.website && (
+            <a href={app.website.url} className="action-btn primary" {...EXTERNAL}>
+              {app.website.label}
+            </a>
+          )}
+          <a
+            href={download.url}
+            className="action-btn secondary"
+            aria-label={`${download.label}: ${app.name} ${app.version}, ${size}`}
+            data-app-download
+            {...EXTERNAL}
+          >
+            {download.label}
           </a>
+        </div>
+        <p className="app-note">{download.note}</p>
+        <div className="project-actions app-links">
+          {download.releasePage && (
+            <a href={download.releasePage} className="project-link" aria-label={`${app.name} release notes and SHA-256`} {...EXTERNAL}>
+              Release notes ↗
+            </a>
+          )}
           <Source app={app} />
         </div>
       </div>
@@ -138,7 +147,7 @@ const DevCard: React.FC<{ app: AppEntry }> = ({ app }) => (
 const GROUPS = [
   {
     id: "download",
-    title: "Download",
+    title: "Open or install",
     Card: DownloadCard,
     has: (a: AppEntry) => a.status === "available" && !!a.download,
   },
@@ -176,7 +185,7 @@ const Apps: React.FC = () => {
             <span className="code-bracket" aria-hidden="true">{"/>"}</span>
           </h1>
           <p className="section-subtitle">
-            Things I built that you can install, add to a project, or read.
+            Apps you can open or install, and packages you can add to your own project.
           </p>
         </header>
 

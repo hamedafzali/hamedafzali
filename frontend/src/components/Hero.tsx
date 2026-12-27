@@ -15,19 +15,23 @@ const FALLBACK = {
     { name: "German", level: "B1" },
   ],
   summary:
-    "20+ years building banking, payment, and SaaS platforms, from national payment networks to multi-tenant products.",
+    "I led engineering teams at a bank for 13 years: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
   pillars: [
     {
-      title: "Platform architecture",
-      text: "Distributed, high-availability systems for banking, payments, and multi-tenant SaaS.",
+      title: "Team leadership",
+      text: "13 years of planning delivery, assigning work, reviewing code, and mentoring developers in banking.",
     },
     {
-      title: "Technical leadership",
-      text: "Delivery planning, code quality, and mentoring engineers through complex work.",
+      title: "Software architecture",
+      text: "From the first talk with the business to a design the team can build and run in production.",
     },
     {
-      title: "Modernization",
-      text: "Moving legacy platforms to modern stacks in small, safe steps.",
+      title: "System integration",
+      text: "National payment networks, message queues, and printer hardware connected to the software that depends on them.",
+    },
+    {
+      title: "AI-assisted engineering",
+      text: "Tools that let AI assistants search and explain a large product codebase to developers.",
     },
   ],
 };
