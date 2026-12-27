@@ -6,7 +6,7 @@
 
 ## 🚀 About Me
 
-I led engineering teams at a bank for 13 years: understanding what the business needed, designing the systems, and getting them built. Today I am a senior full-stack engineer at GMG in Tübingen, designing and building features for professional printing software, mostly in .NET.
+I have more than 20 years of experience in software, and for 13 of them I led engineering teams at a bank: understanding what the business needed, designing the systems, and getting them built. Today I am a senior full-stack engineer at GMG in Tübingen, designing and building features for professional printing software, mostly in .NET.
 
 **Website:** [afzali.eu.cc](https://afzali.eu.cc) · **Apps and packages:** [afzali.eu.cc/apps](https://afzali.eu.cc/apps)
 

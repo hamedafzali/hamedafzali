@@ -5,7 +5,7 @@
     "siteUrl": "https://afzali.eu.cc",
     "image": "https://afzali.eu.cc/hamed-afzali.jpg",
     "headline": "Technical Team Lead & Software Architect",
-    "summary": "I led engineering teams at a bank for 13 years: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
+    "summary": "I have more than 20 years of experience in software, and for 13 of them I led engineering teams at a bank: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
     "location": "Tübingen, Germany",
     "contactIntro": "Have an interesting architecture problem, a platform to modernize, or just want to talk engineering? Send a message or reach out directly.",
     "yearsExperience": "20+",
@@ -202,8 +202,12 @@
     "currentRole": "Now: Senior Full-Stack Engineer at GMG",
     "proof": [
       {
-        "figure": "13 years",
-        "label": "leading engineering teams"
+        "figure": "20+",
+        "label": "years in software"
+      },
+      {
+        "figure": "13",
+        "label": "years leading engineering teams"
       },
       {
         "figure": "15,000",

@@ -14,7 +14,7 @@ const FALLBACK = {
     { name: "German", level: "B1" },
   ],
   summary:
-    "I led engineering teams at a bank for 13 years: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
+    "I have more than 20 years of experience in software, and for 13 of them I led engineering teams at a bank: understanding what the business needed, designing the systems, and getting them built. Today I design and build features for professional printing software at GMG, mostly in .NET.",
   pillars: [
     {
       title: "Team leadership",
