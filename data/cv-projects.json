@@ -39,7 +39,7 @@
     },
     {
       "title": "Local CI Build Tool",
-      "description": "Designed and built a tool that lets developers run our CI build on their own machine. It reads the same YAML build definition as Azure DevOps and builds the whole project in Docker, so it does not matter what is installed locally. The architecture and most of the development are mine; other developers added to it later.",
+      "description": "Designed and built a tool that runs our CI builds on a developer's own machine, in Docker and from the same YAML definition Azure DevOps uses. Local builds are now faster, more reliable, and independent of what is installed. Developers can build different versions of the app, switch tools on or off with a click instead of running them by hand, and look up past builds. With a suitable Docker image it also builds other apps. The architecture and most of the development are mine; other developers added to it later.",
       "category": "cloud",
       "image": "/api-gateway.jpg",
       "link": "#",
